@@ -1,0 +1,67 @@
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  width: min(560px, 100%);
+  padding: var(--space-150) var(--space-200);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface-lowest);
+  box-shadow: var(--shadow-toast);
+}
+
+/* Tonen */
+.toast--active {
+  --toast-accent: var(--color-primary-text);
+  --toast-icon-bg: var(--color-primary-subtle);
+  border: 2px solid var(--color-primary);
+}
+
+.toast--neutral {
+  --toast-accent: var(--color-text-subtle);
+  --toast-icon-bg: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.toast__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background-color: var(--toast-icon-bg);
+  color: var(--toast-accent);
+}
+
+.toast__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.toast__eyebrow {
+  font: var(--type-label-12-bold);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--toast-accent);
+  text-transform: uppercase;
+}
+
+.toast__title {
+  font: var(--type-titel-16-semibold);
+  color: var(--color-text);
+}
+
+.toast__description {
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-muted);
+}
+
+/* De actielink in een toast is iets vetter */
+.toast .text-link {
+  padding: 0 var(--space-100);
+  min-height: 32px;
+  font-weight: var(--font-weight-bold);
+}

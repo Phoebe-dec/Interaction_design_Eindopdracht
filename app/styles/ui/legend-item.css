@@ -1,0 +1,18 @@
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-075);
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.legend-item__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--legend-color);
+}
+
+.legend-item--primary { --legend-color: var(--color-primary); }
+.legend-item--primary-subtle { --legend-color: var(--color-primary-subtle); }

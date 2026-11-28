@@ -1,0 +1,30 @@
+.icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-lowest);
+  color: var(--color-text);
+  transition: background-color 0.15s ease;
+}
+
+.icon-button:hover {
+  background-color: var(--color-surface-low);
+}
+
+/* Klein, zonder rand: sluitknop in een banner */
+.icon-button--sm {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.icon-button--sm:hover {
+  background-color: rgb(0 0 0 / 0.06);
+}

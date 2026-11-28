@@ -1,0 +1,36 @@
+.snackbar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  max-width: 100%;
+  padding: var(--space-150) var(--space-250);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface-highest);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-toast);
+  animation: snackbar-in 0.2s ease;
+}
+
+.snackbar__message {
+  font: var(--type-tekst-14-medium);
+  white-space: nowrap;
+}
+
+.snackbar__action {
+  font: var(--type-tekst-14-bold);
+  color: var(--color-highlight);
+  white-space: nowrap;
+}
+
+.snackbar__action:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@keyframes snackbar-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snackbar { animation: none; }
+}

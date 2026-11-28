@@ -1,0 +1,11 @@
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-100);
+}
+
+.panel-header__title {
+  font: var(--type-titel-18-semibold);
+  color: var(--color-text);
+}

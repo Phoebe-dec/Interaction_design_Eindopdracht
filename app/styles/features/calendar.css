@@ -1,0 +1,401 @@
+/* ==========================================================================
+   KALENDER — CalendarPanel, CalendarHeader, CalendarToolbar, TimeGrid,
+   DayHeader, DeadlineChip, EventCard, NowIndicator, CalendarFilterBar
+   ========================================================================== */
+
+/* ---------- CalendarPanel ---------- */
+.calendar-panel {
+  position: relative;
+  flex: 1;
+  gap: var(--space-150);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Compacte melding: zo blijft er meer plaats voor het raster */
+.calendar-panel__banner {
+  flex-shrink: 0;
+  align-items: center;
+  padding: var(--space-100) var(--space-150);
+}
+
+/* ---------- CalendarHeader ---------- */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.calendar-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+}
+
+.calendar-header__greeting {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.calendar-header__title {
+  font: var(--type-kop-24-bold);
+  color: var(--color-text);
+}
+
+/* ---------- CalendarToolbar ---------- */
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.calendar-toolbar__period {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.calendar-toolbar__range {
+  font: var(--type-titel-16-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* ---------- TimeGrid ----------
+   --calendar-columns wordt per weergave in TimeGrid.tsx gezet
+   (brede weekdagen, smalle weekenddagen). */
+.time-grid {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-100);
+  min-height: 0;
+}
+
+.time-grid__row {
+  display: grid;
+  grid-template-columns: var(--calendar-columns);
+  align-items: center;
+}
+
+.time-grid__row--deadlines {
+  height: 28px;
+}
+
+.time-grid__deadline-cell {
+  display: flex;
+  min-width: 0;
+  padding: 0 3px;
+}
+
+.time-grid__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+.time-grid__body {
+  display: grid;
+  grid-template-columns: var(--calendar-columns);
+  height: calc(var(--calendar-hours) * var(--calendar-hour-height));
+}
+
+.time-grid__hours {
+  display: flex;
+  flex-direction: column;
+}
+
+.time-grid__hour {
+  height: var(--calendar-hour-height);
+  padding-right: var(--space-100);
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+  text-align: right;
+}
+
+/* Elke dagkolom tekent zijn uurlijnen met een herhalende achtergrond */
+.time-grid__day {
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid var(--color-border-low);
+  background-image: linear-gradient(to bottom, var(--color-border-low) 1px, transparent 1px);
+  background-size: 100% var(--calendar-hour-height);
+}
+
+.time-grid__day--shaded {
+  background-color: var(--color-surface-low);
+}
+
+.time-grid__day--clickable {
+  cursor: copy;
+}
+
+/* Tijdlabel boven een blok dat je versleept (Figma: "Sleep-tijd") */
+.time-grid__drag-time {
+  position: absolute;
+  top: calc(var(--event-start) * var(--calendar-hour-height) / 60 - 28px);
+  left: var(--space-100);
+  z-index: 6;
+  padding: var(--space-025) var(--space-100);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-highest);
+  color: var(--color-text-inverse);
+  font: var(--type-klein-12-bold);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- DayHeader ---------- */
+.day-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-075);
+  min-width: 0;
+  padding: var(--space-100);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.day-header:hover {
+  background-color: var(--color-surface-low);
+}
+
+.day-header--compact {
+  padding: var(--space-100) var(--space-050);
+}
+
+.day-header__day {
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+}
+
+.day-header__date {
+  font: var(--type-titel-18-semibold);
+  color: var(--color-text);
+}
+
+.day-header--today,
+.day-header--today:hover {
+  background-color: var(--color-primary);
+}
+
+.day-header--today .day-header__day,
+.day-header--today .day-header__date {
+  color: var(--color-text-inverse);
+}
+
+.day-header--today .day-header__date {
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- DeadlineChip ---------- */
+.deadline-chip {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-050) var(--space-100);
+  border-radius: var(--radius-md);
+  background-color: var(--color-deadline-subtle);
+  text-align: left;
+  transition: box-shadow 0.15s ease;
+}
+
+.deadline-chip:hover {
+  box-shadow: inset 0 0 0 1px var(--color-deadline-text);
+}
+
+.deadline-chip__text {
+  overflow: hidden;
+  font: var(--type-klein-12-semibold);
+  color: var(--color-deadline-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- EventCard ----------
+   Positie = minuten sinds het begin van het raster × (uurhoogte / 60).
+   Blokken die tegelijk vallen staan naast elkaar (--lane / --lanes). */
+.event-card {
+  --event-inset-left: 3px;
+  --event-inset-right: 4px;
+  --event-width: calc((100% - var(--event-inset-left) - var(--event-inset-right)) / var(--lanes, 1));
+
+  position: absolute;
+  top: calc(var(--event-start) * var(--calendar-hour-height) / 60 + 2px);
+  left: calc(var(--event-inset-left) + var(--event-width) * var(--lane, 0));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-025);
+  width: calc(var(--event-width) - 2px);
+  height: calc(var(--event-duration) * var(--calendar-hour-height) / 60 - 4px);
+  padding: var(--space-100) var(--space-075);
+  overflow: hidden;
+  border: var(--event-border, none);
+  border-radius: var(--radius-l);
+  background-color: var(--event-bg);
+  color: var(--event-accent);
+  text-align: left;
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.event-card:hover {
+  filter: brightness(0.97);
+}
+
+.event-card--draggable {
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Kleuren per soort */
+.event-card--les {
+  --event-bg: var(--color-surface);
+  --event-accent: var(--color-text-muted);
+  --event-title: var(--color-text);
+}
+
+.event-card--online {
+  --event-bg: var(--color-info-subtle);
+  --event-accent: var(--color-info-text);
+  --event-title: var(--color-text);
+}
+
+.event-card--gewijzigd {
+  --event-bg: var(--color-surface);
+  --event-accent: var(--color-text-muted);
+  --event-title: var(--color-text);
+  --event-border: 2px solid var(--color-deadline-text);
+}
+
+.event-card--vervalt {
+  --event-bg: var(--color-surface-lowest);
+  --event-accent: var(--color-text-subtle);
+  --event-title: var(--color-text-subtle);
+  --event-border: 1.5px dashed var(--color-border-high);
+}
+
+.event-card--nu {
+  --event-bg: var(--color-primary);
+  --event-accent: var(--color-text-inverse);
+  --event-title: var(--color-text-inverse);
+}
+
+.event-card--studieblok {
+  --event-bg: var(--color-planning-subtle);
+  --event-accent: var(--color-planning-text);
+  --event-title: var(--color-text);
+}
+
+.event-card--gedaan {
+  --event-bg: var(--color-surface-lowest);
+  --event-accent: var(--color-planning-text);
+  --event-title: var(--color-text-muted);
+  --event-border: 1.5px solid var(--color-planning-text);
+}
+
+.event-card--concept {
+  --event-bg: var(--color-surface-lowest);
+  --event-accent: var(--color-planning-text);
+  --event-title: var(--color-text);
+  --event-border: 1.5px dashed var(--color-planning-text);
+  z-index: 3;
+}
+
+/* Toestanden */
+.event-card--selected {
+  box-shadow: 0 0 0 2px var(--color-text);
+  z-index: 2;
+}
+
+.event-card--dragging {
+  z-index: 5;
+  box-shadow: 0 0 0 2px var(--color-text), var(--shadow-drag);
+  pointer-events: none;
+}
+
+.event-card--ghost {
+  --event-bg: transparent;
+  --event-border: 1.5px dashed var(--color-border-high);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Inhoud */
+.event-card__kind,
+.event-card__time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-050);
+  width: 100%;
+  font: var(--type-klein-12-bold);
+}
+
+.event-card__time > span:first-child {
+  flex: 1;
+}
+
+.event-card__title {
+  width: 100%;
+  font: var(--type-klein-12-semibold-lh16);
+  color: var(--event-title);
+}
+
+.event-card--vervalt .event-card__title {
+  text-decoration: line-through;
+}
+
+.event-card--compact .event-card__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.event-card__location {
+  font: var(--type-klein-12-regular);
+}
+
+.event-card__location--strong,
+.event-card--gewijzigd .event-card__location {
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- NowIndicator ---------- */
+.now-indicator {
+  position: absolute;
+  top: calc(var(--now-offset) * var(--calendar-hour-height) / 60 - 1px);
+  right: 0;
+  left: -1px;
+  z-index: 4;
+  height: 2px;
+  background-color: var(--color-deadline-text);
+  pointer-events: none;
+}
+
+.now-indicator::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-deadline-text);
+}
+
+/* ---------- CalendarFilterBar ---------- */
+.calendar-filter-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-100);
+  margin-bottom: calc(var(--space-100) * -1); /* de vinkjes zijn 36px hoog: minder lucht onderaan */
+  border-top: 1px solid var(--color-border-low);
+}

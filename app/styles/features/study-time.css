@@ -1,0 +1,74 @@
+/* ==========================================================================
+   STUDIETIJD — StudyTimePanel, StudyBar
+   ========================================================================== */
+
+.study-time-panel {
+  flex-shrink: 0;
+  gap: var(--space-200);
+}
+
+.study-time-panel__total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-100);
+  white-space: nowrap;
+}
+
+.study-time-panel__hours {
+  font: var(--type-kop-32-bold);
+  color: var(--color-text);
+}
+
+.study-time-panel__planned {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.study-time-panel__chart {
+  display: flex;
+  justify-content: space-between;
+}
+
+.study-time-panel__legend {
+  display: flex;
+  gap: var(--space-200);
+}
+
+/* ---------- StudyBar ----------
+   Hoogte = aantal uren × --chart-hour-height (30px per uur) */
+.study-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-075);
+  width: 36px;
+}
+
+.study-bar__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-050);
+  height: var(--chart-height);
+}
+
+.study-bar__bar {
+  width: var(--chart-bar-width);
+  border-radius: var(--radius-sm);
+}
+
+/* min(): een staaf wordt nooit hoger dan de grafiek */
+.study-bar__bar--planned {
+  height: min(var(--chart-height), calc(var(--planned) * var(--chart-hour-height)));
+  background-color: var(--color-primary-subtle);
+}
+
+.study-bar__bar--studied {
+  height: min(var(--chart-height), calc(var(--studied) * var(--chart-hour-height)));
+  transition: height 0.3s ease;
+  background-color: var(--color-primary);
+}
+
+.study-bar__label {
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+}

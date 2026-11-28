@@ -1,0 +1,26 @@
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  font: var(--type-label-12-bold);
+  white-space: nowrap;
+}
+
+.badge--highlight {
+  padding: var(--space-025) var(--space-100);
+  background-color: var(--color-highlight);
+  color: var(--color-gray-100);
+  letter-spacing: var(--letter-spacing-label);
+}
+
+.badge--counter {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-050);
+  border: 2px solid var(--color-surface-lowest);
+  background-color: var(--color-deadline-text);
+  color: var(--color-text-inverse);
+  font-size: 11px;
+}

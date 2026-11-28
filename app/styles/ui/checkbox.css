@@ -1,0 +1,60 @@
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+/* --checkbox-fill = achtergrond van het aangevinkte vakje
+   --checkbox-mark = kleur van het vinkje
+   Categorieën (legende): lichte achtergrond + gekleurd vinkje (Figma: "Filter/Categorie").
+   Primary (formulieren): volle groene achtergrond + wit vinkje. */
+.checkbox--neutral {
+  --checkbox-fill: var(--color-surface);
+  --checkbox-mark: var(--color-text-subtle);
+}
+
+.checkbox--deadline {
+  --checkbox-fill: var(--color-deadline-subtle);
+  --checkbox-mark: var(--color-deadline-text);
+}
+
+.checkbox--planning {
+  --checkbox-fill: var(--color-planning-subtle);
+  --checkbox-mark: var(--color-planning-text);
+}
+
+.checkbox--primary {
+  --checkbox-fill: var(--color-primary);
+  --checkbox-mark: var(--color-text-inverse);
+}
+
+.checkbox__box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-border-high);
+  border-radius: var(--radius-sm);
+  color: var(--checkbox-mark);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.checkbox input:checked + .checkbox__box {
+  border-color: transparent;
+  background-color: var(--checkbox-fill);
+}
+
+.checkbox input:focus-visible + .checkbox__box {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.checkbox__label {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text);
+  white-space: nowrap;
+}

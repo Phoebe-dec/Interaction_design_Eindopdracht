@@ -1,0 +1,10 @@
+.avatar {
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+
+.avatar--sm { --avatar-size: 36px; }
+.avatar--md { --avatar-size: 48px; }

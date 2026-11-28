@@ -1,0 +1,24 @@
+.menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-100);
+  border-radius: var(--radius-md);
+  font: var(--type-tekst-14-medium);
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.menu-item:hover {
+  background-color: var(--color-surface-low);
+}
+
+.menu-item--default { color: var(--color-text); }
+.menu-item--danger { color: var(--color-deadline-text); }

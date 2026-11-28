@@ -1,0 +1,106 @@
+/* ==========================================================================
+   DEADLINES — DeadlinesPanel, DeadlineItem
+   ========================================================================== */
+
+.deadlines-panel {
+  flex: 0 1 auto; /* krimpt als de rechterkolom te klein is */
+  gap: var(--space-150);
+  min-height: 0;
+}
+
+/* Enkel de lijst scrolt, de kop blijft staan */
+.deadlines-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+  min-height: 0;
+  margin-right: calc(var(--space-100) * -1);
+  padding-right: var(--space-100);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.deadlines-panel__list > * {
+  flex-shrink: 0;
+}
+
+/* ---------- DeadlineItem ---------- */
+.deadline-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  padding: var(--space-075) var(--space-150);
+  border: 1px solid transparent;
+  border-radius: var(--radius-l);
+  background-color: var(--deadline-bg);
+}
+
+/* Statussen */
+.deadline-item--late {
+  --deadline-bg: var(--color-surface-lowest);
+  --deadline-meta: var(--color-text-subtle);
+  --deadline-countdown: var(--color-deadline-text);
+  border: 1.5px solid var(--color-deadline-text);
+}
+
+.deadline-item--urgent {
+  --deadline-bg: var(--color-deadline-subtle);
+  --deadline-meta: var(--color-text-muted);
+  --deadline-countdown: var(--color-deadline-text);
+}
+
+.deadline-item--todo {
+  --deadline-bg: var(--color-surface-lowest);
+  --deadline-meta: var(--color-text-subtle);
+  --deadline-countdown: var(--color-text-subtle);
+  border-color: var(--color-border-low);
+}
+
+.deadline-item--submitted {
+  --deadline-bg: var(--color-surface-low);
+  --deadline-meta: var(--color-text-subtle);
+  --deadline-countdown: var(--color-text-subtle);
+  padding: var(--space-150);
+}
+
+.deadline-item__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.deadline-item__title {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.deadline-item__title:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.deadline-item--submitted .deadline-item__title {
+  color: var(--color-text-subtle);
+}
+
+.deadline-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-025) var(--space-100);
+  font: var(--type-klein-12-regular);
+  color: var(--deadline-meta);
+}
+
+.deadline-item__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+  font-weight: var(--font-weight-bold);
+  color: var(--deadline-countdown);
+}

@@ -1,0 +1,166 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Alle variabelen uit Figma (Eindopdracht_v1). Pas hier iets aan en het
+   verandert overal in de app.
+   ========================================================================== */
+
+:root {
+  /* ---------- Kleuren: primair (groen) ---------- */
+  --color-primary: #0b7a6e;
+  --color-primary-text: #08524a;
+  --color-primary-subtle: #cbebe4;
+
+  /* ---------- Kleuren: tekst ---------- */
+  --color-text: #1c1c1f;
+  --color-text-muted: #4e4e56;
+  --color-text-subtle: #66666e;
+  --color-text-inverse: #ffffff;
+
+  /* ---------- Kleuren: oppervlakken ---------- */
+  --color-surface-page: #f7f7f8;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f7f7f8;
+  --color-surface: #eeeef0;
+
+  /* ---------- Kleuren: randen ---------- */
+  --color-border: #cfcfd4;
+  --color-border-low: #e2e2e5;
+  --color-border-high: #85858d;
+
+  /* ---------- Kleuren: categorieën ---------- */
+  --color-deadline-text: #a63e18;
+  --color-deadline-subtle: #fde1d3;
+  --color-planning-text: #5b3fb8;
+  --color-planning-subtle: #e6defb;
+  --color-highlight: #ffd25e;
+  --color-gray-100: #1d2126;
+  --color-info-text: #1f5fa8;
+  --color-info-subtle: #dcebfb;
+
+  /* ---------- Kleuren: overlays ---------- */
+  --color-surface-highest: #2a2a2e; /* donkere snackbar */
+  --color-overlay-scrim: rgb(16 18 20 / 0.32);
+
+  /* ---------- Spacing ---------- */
+  --space-025: 2px;
+  --space-050: 4px;
+  --space-075: 6px;
+  --space-100: 8px;
+  --space-150: 12px;
+  --space-200: 16px;
+  --space-250: 20px;
+  --space-300: 24px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 4px;
+  --radius-sm2: 6px; /* items in de maandweergave */
+  --radius-md: 8px;
+  --radius-l: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 1000px;
+
+  /* ---------- Fonts ---------- */
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Sama Latin staat niet op Google Fonts: installeer/self-host hem,
+     anders valt hij terug op Plus Jakarta Sans. */
+  --font-text: "Sama Latin", "Plus Jakarta Sans", ui-sans-serif, system-ui,
+    sans-serif;
+
+  --font-size-100: 14px;
+  --font-size-200: 16px;
+  --font-size-300: 18px;
+  --font-size-400: 24px;
+  --font-size-500: 32px;
+  --font-size-small: 12px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---------- Tekststijlen (zelfde namen als in Figma) ----------
+     Gebruik: font: var(--type-kop-24-bold); */
+  --type-kop-32-bold: var(--font-weight-bold) var(--font-size-500) / normal
+    var(--font-heading);
+  --type-kop-24-bold: var(--font-weight-bold) var(--font-size-400) / normal
+    var(--font-heading);
+  --type-titel-18-bold: var(--font-weight-bold) var(--font-size-300) / normal
+    var(--font-heading);
+  --type-titel-18-semibold: var(--font-weight-semibold) var(--font-size-300) /
+    normal var(--font-heading);
+  --type-titel-16-semibold: var(--font-weight-semibold) var(--font-size-200) /
+    normal var(--font-heading);
+  --type-kop-24-bold-lh30: var(--font-weight-bold) var(--font-size-400) / 30px
+    var(--font-heading);
+  --type-tekst-14-bold: var(--font-weight-bold) var(--font-size-100) / normal
+    var(--font-text);
+  --type-tekst-14-semibold: var(--font-weight-semibold) var(--font-size-100) /
+    normal var(--font-text);
+  --type-tekst-14-medium: var(--font-weight-medium) var(--font-size-100) /
+    normal var(--font-text);
+  --type-klein-14-medium: var(--font-weight-medium) var(--font-size-100) /
+    normal var(--font-heading);
+  --type-klein-12-bold: var(--font-weight-bold) var(--font-size-small) / normal
+    var(--font-heading);
+  --type-klein-12-semibold: var(--font-weight-semibold) var(--font-size-small) /
+    normal var(--font-heading);
+  --type-klein-12-semibold-lh16: var(--font-weight-semibold)
+    var(--font-size-small) / 16px var(--font-heading);
+  --type-klein-12-medium: var(--font-weight-medium) var(--font-size-small) /
+    normal var(--font-heading);
+  --type-klein-12-regular: var(--font-weight-regular) var(--font-size-small) /
+    normal var(--font-heading);
+  --type-klein-12-regular-lh18: var(--font-weight-regular)
+    var(--font-size-small) / 18px var(--font-heading);
+  --type-label-12-bold: var(--font-weight-bold) var(--font-size-small) / normal
+    var(--font-heading);
+  --letter-spacing-label: 0.05em;
+
+  /* ---------- Schaduwen ---------- */
+  --shadow-small: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+  --shadow-toast: 0 8px 24px 0 rgb(0 0 0 / 0.14);
+  --shadow-overlay: 0 12px 40px 0 rgb(0 0 0 / 0.18);
+  --shadow-popover: 0 12px 32px 0 rgb(28 33 38 / 0.14);
+  --shadow-drag: 0 12px 24px 0 rgb(28 33 38 / 0.2);
+
+  /* ---------- Lagen (z-index) ---------- */
+  --z-calendar-toast: 10;
+  --z-popover: 40;
+  --z-overlay: 50;
+  --z-alert: 60;
+
+  /* ---------- Overlays ---------- */
+  --side-panel-width: 440px;
+  --popover-width: 264px;
+  --alert-width: 380px;
+  --overlay-blur: 4px;
+
+  /* ---------- Formulieren ---------- */
+  --input-height: 44px;
+
+  /* ---------- Icoongroottes ---------- */
+  --icon-xs: 12px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-xl: 24px;
+
+  /* ---------- Layout ---------- */
+  --layout-gap: var(--space-250);
+  --layout-nav-width: 80px;
+  --layout-aside-width: 272px;
+  --control-height: 44px;
+  --icon-button-size: 40px;
+
+  /* ---------- Kalender ---------- */
+  --calendar-hour-height: 60px; /* 1 uur = 60px, dus 1 minuut = 1px */
+  --calendar-time-col: 48px; /* kolom met de uren */
+  --calendar-weekend-col: 48px; /* za + zo zijn smal */
+  --calendar-columns: var(--calendar-time-col) repeat(5, minmax(0, 1fr))
+    var(--calendar-weekend-col) var(--calendar-weekend-col);
+
+  /* ---------- Studietijd-grafiek ---------- */
+  --chart-hour-height: 30px; /* 30px per uur */
+  --chart-height: 96px;
+  --chart-bar-width: 12px;
+}
