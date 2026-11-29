@@ -51,12 +51,17 @@ export function SideNav({ unreadCount = 0, avatar = '/images/avatar.jpg' }: Side
       const active = nav.querySelector<HTMLElement>('[data-nav-target][aria-current="page"]')
       setHidden(!active)
       if (!active) return
+      // Exacte posities (met kommagetallen) t.o.v. de binnenkant van de balk.
+      // offsetLeft/offsetTop ronden af; op mobiel (items verdeeld met
+      // space-between, balk met een rand) stond de ring dan net naast het item.
+      const navRect = nav.getBoundingClientRect()
+      const rect = active.getBoundingClientRect()
       const next: IndicatorState = {
         kind: active.dataset.navTarget as IndicatorKind,
-        x: active.offsetLeft,
-        y: active.offsetTop,
-        width: active.offsetWidth,
-        height: active.offsetHeight,
+        x: rect.left - navRect.left - nav.clientLeft,
+        y: rect.top - navRect.top - nav.clientTop,
+        width: rect.width,
+        height: rect.height,
       }
       lastIndicator = next
       setIndicator(next)

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { FileText, Link2 } from 'lucide-react'
+import { ClipboardList, FileText, FolderOpen, Layers, LayoutGrid, Link2 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Badge } from '~/components/ui/Badge'
 import { IconCircle } from '~/components/ui/IconCircle'
@@ -32,11 +33,11 @@ import { TeacherCard } from './TeacherCard'
 
 type Tab = 'overzicht' | 'modules' | 'opdrachten' | 'bestanden'
 
-const tabs: Array<{ value: Tab; label: string }> = [
-  { value: 'overzicht', label: 'Overzicht' },
-  { value: 'modules', label: 'Modules' },
-  { value: 'opdrachten', label: 'Opdrachten' },
-  { value: 'bestanden', label: 'Bestanden' },
+const tabs: Array<{ value: Tab; label: string; icon: LucideIcon }> = [
+  { value: 'overzicht', label: 'Overzicht', icon: LayoutGrid },
+  { value: 'modules', label: 'Modules', icon: Layers },
+  { value: 'opdrachten', label: 'Opdrachten', icon: ClipboardList },
+  { value: 'bestanden', label: 'Bestanden', icon: FolderOpen },
 ]
 
 /** Vakpagina (Figma 16 Overzicht, 16b Opdrachten). Het tabblad staat in de URL (?tab=…). */

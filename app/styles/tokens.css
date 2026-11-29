@@ -279,6 +279,14 @@
   --layout-gap: var(--space-250);
   --layout-nav-width: 80px;
   --layout-aside-width: 272px;
+  /* Mobiel (zie layout/mobile.css): navigatiebalk onderaan */
+  --mobile-nav-height: 66px; /* 48px items + 2 × 8px padding + 2 × 1px rand */
+  --mobile-nav-offset: var(--space-150); /* afstand tot de onderrand */
+  --mobile-nav-space: calc(
+    var(--mobile-nav-height) + var(--mobile-nav-offset) +
+      env(safe-area-inset-bottom, 0px)
+  );
+  --z-mobile-nav: 30; /* onder popovers (40) en panelen (50) */
   --control-height: 44px;
   --icon-button-size: 40px;
 

@@ -84,4 +84,8 @@ Bij `prefers-reduced-motion: reduce` worden alle overgangen overgeslagen.
 - **Teller-badge** in de navigatie: 12px in plaats van 11px (minimum
   tekstgrootte).
 
-- **Mobiele versie**: in figma is er geen mobiele versie.
+- **Mobiele versie**: in figma is er geen mobiele versie. Zelf uitgewerkt in
+  [`mobile.css`](app/styles/layout/mobile.css) (onder 960px): navigatie als
+  balk onderaan, alles in één kolom, de kalender start in de dagweergave
+  (week scrolt horizontaal, maand toont icoontjes) en in de inbox vervangt
+  een geopende melding de lijst.

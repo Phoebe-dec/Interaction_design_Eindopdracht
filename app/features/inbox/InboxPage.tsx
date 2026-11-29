@@ -7,6 +7,7 @@ import { Tabs } from '~/components/ui/Tabs'
 import { usePlanner } from '~/features/planner/PlannerContext'
 import { messageTime, sortedMessages, unreadCount } from '~/features/planner/selectors'
 import { PageShell } from '~/features/shell/PageShell'
+import { isMobile } from '~/lib/breakpoints'
 import { InboxDetail } from './InboxDetail'
 import { InboxItem } from './InboxItem'
 
@@ -29,6 +30,8 @@ export function InboxPage() {
   const openMessage = (id: string) => {
     setOpenId(id)
     dispatch({ type: 'message/read', id })
+    // Mobiel: de melding vervangt de lijst, dus spring terug naar boven
+    if (isMobile()) window.scrollTo({ top: 0 })
   }
 
   return (

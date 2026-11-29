@@ -19,6 +19,31 @@ html[data-calendar-transition]::view-transition-new(root) {
   animation: none;
 }
 
+/* Meldingen ("Nu bezig", snackbar, roostermelding) krijgen tijdens de
+   overgang een eigen laag. Anders zitten ze in de achtergrond-afbeelding
+   (root) en tekent de browser het raster erbovenop: de melding verdween dan
+   even achter de studieblokken. Lagen volgen de volgorde waarin de pagina
+   getekend wordt, dus de meldingen (hogere z-index) liggen boven het raster. */
+[data-calendar-transition] .calendar-notifications {
+  view-transition-name: calendar-notifications;
+}
+
+[data-calendar-transition] .alert {
+  view-transition-name: calendar-alert;
+}
+
+::view-transition-group(calendar-notifications),
+::view-transition-group(calendar-alert),
+::view-transition-new(calendar-notifications),
+::view-transition-new(calendar-alert) {
+  animation: none;
+}
+
+::view-transition-old(calendar-notifications),
+::view-transition-old(calendar-alert) {
+  display: none;
+}
+
 /* Het raster verspringt niet van grootte: oud en nieuw op hun eigen maat */
 ::view-transition-group(calendar-grid) {
   animation: none;

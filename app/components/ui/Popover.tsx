@@ -58,18 +58,26 @@ export function Popover({ anchor, placement = 'right', label, onClose, children,
   }, [anchor, placement])
 
   useEffect(() => {
-    ref.current?.focus()
+    ref.current?.focus({ preventScroll: true })
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onCloseRef.current()
     const onPointer = (event: PointerEvent) => {
       if (!ref.current?.contains(event.target as Node)) onCloseRef.current()
     }
+    // Het kaartje staat vast op het scherm (position: fixed). Scrolt de pagina
+    // of een lijst, dan hoort het niet meer bij zijn element: sluit het.
+    // capture: ook scrollen in een lijst (bv. Indienen) telt mee.
+    const onScroll = (event: Event) => {
+      if (!ref.current?.contains(event.target as Node)) onCloseRef.current()
+    }
     document.addEventListener('keydown', onKey)
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true })
     // Wacht één tick zodat de klik die het kaartje opende het niet meteen sluit
     const timer = setTimeout(() => document.addEventListener('pointerdown', onPointer), 0)
     return () => {
       clearTimeout(timer)
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('scroll', onScroll, { capture: true })
     }
   }, [])
 

@@ -66,3 +66,6 @@
 @import "./features/course-detail.css";
 @import "./features/scores.css";
 @import "./features/paper-plane.css";
+
+/* 6. Mobiel — als laatste, zodat het alles hierboven kan overschrijven */
+@import "./layout/mobile.css";

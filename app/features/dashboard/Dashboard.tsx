@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
 import { ArrowRight, Bell } from 'lucide-react'
 import { PageShell } from '~/features/shell/PageShell'
@@ -51,6 +51,7 @@ import {
 } from '~/features/study-blocks/StudyBlockFormPanel'
 import { NowToast } from '~/features/notifications/NowToast'
 import { calendarTransition } from '~/lib/calendarTransition'
+import { isPhoneWidth } from '~/lib/breakpoints'
 
 /** Wat er over het dashboard open staat */
 type Overlay =
@@ -65,9 +66,10 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
  * Het dashboard: kalender (dag / week / maand), rechterkolom en alle
  * panelen, popovers en meldingen uit de Figma-schermen 01 t.e.m. 17.
  */
-export function Dashboard() {
+export function Dashboard({ initialView = 'Week' }: { initialView?: CalendarView }) {
   const { state, dispatch, now } = usePlanner()
-  const [view, setView] = useState<CalendarView>('Week')
+  // Gsm: 'Dag' (bepaald op de server, zie routes/home.tsx), anders 'Week'
+  const [view, setView] = useState<CalendarView>(initialView)
   // Vanuit de inbox ("Bekijk in de kalender"): open meteen die les
   const { state: locationState } = useLocation() as {
     state: { lessonId?: string; planDeadlineId?: string } | null
@@ -81,6 +83,13 @@ export function Dashboard() {
     linkedLesson ? { type: 'lesson', id: linkedLesson.id } : null,
   )
   const closeOverlay = useCallback(() => setOverlay(null), [])
+
+  // Vangnet als de user agent niet als gsm herkend werd, maar het scherm
+  // wel gsm-breed is (bv. smal browservenster). useLayoutEffect: bij het
+  // navigeren binnen de app gebeurt de wissel vóór de browser tekent.
+  useLayoutEffect(() => {
+    if (isPhoneWidth()) setView('Dag')
+  }, [])
 
   /* ---------- Periode ---------- */
   const visibleDates = useMemo(() => {

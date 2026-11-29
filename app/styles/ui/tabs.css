@@ -22,3 +22,8 @@
   font: var(--type-tekst-14-semibold);
   color: var(--color-text);
 }
+
+/* Iconen staan enkel op mobiel (layout/mobile.css) */
+.tabs__icon {
+  display: none;
+}
