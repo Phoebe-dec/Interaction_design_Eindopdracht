@@ -3,10 +3,13 @@ import {
   incomingRosterChanges,
   initialDeadlines,
   initialLessons,
+  initialMessages,
+  initialSettings,
   initialStudyBlocks,
-  user,
 } from '~/data/seed'
+import { courseDetails } from '~/data/courseDetails'
 import type { Now } from '~/data/types'
+import { moduleKey } from './selectors'
 import { plannerReducer, type PlannerAction, type PlannerState } from './plannerReducer'
 
 /** Na hoeveel ms de roostermelding binnenkomt (scherm 01e) */
@@ -29,13 +32,22 @@ type PlannerProviderProps = {
   children: ReactNode
 }
 
-/** Houdt de gedeelde state bij: lessen, studieblokken, deadlines en meldingen. */
+/**
+ * Houdt de gedeelde state bij: lessen, studieblokken, deadlines, inbox,
+ * instellingen en meldingen. Staat rond alle pagina's (routes/app-layout.tsx),
+ * zodat alles bewaard blijft als je van pagina wisselt.
+ */
 export function PlannerProvider({ now, simulateRosterChange = true, children }: PlannerProviderProps) {
   const [state, dispatch] = useReducer(plannerReducer, {
     lessons: initialLessons,
     blocks: initialStudyBlocks,
     deadlines: initialDeadlines,
-    unreadCount: user.unreadCount,
+    dismissedDeadlineIds: [],
+    doneModules: courseDetails.flatMap((detail) =>
+      detail.modules.filter((m) => m.done).map((m) => moduleKey(detail.slug, m.week)),
+    ),
+    messages: initialMessages,
+    settings: initialSettings,
     rosterApplied: false,
     snackbar: null,
     alert: null,
@@ -45,11 +57,11 @@ export function PlannerProvider({ now, simulateRosterChange = true, children }: 
   useEffect(() => {
     if (!simulateRosterChange) return
     const timer = setTimeout(
-      () => dispatch({ type: 'roster/apply', changes: incomingRosterChanges }),
+      () => dispatch({ type: 'roster/apply', changes: incomingRosterChanges, now }),
       ROSTER_DELAY,
     )
     return () => clearTimeout(timer)
-  }, [simulateRosterChange])
+  }, [simulateRosterChange, now])
 
   // Snackbar en alert verdwijnen vanzelf
   useEffect(() => {
@@ -63,6 +75,11 @@ export function PlannerProvider({ now, simulateRosterChange = true, children }: 
     const timer = setTimeout(() => dispatch({ type: 'alert/dismiss' }), AUTO_HIDE)
     return () => clearTimeout(timer)
   }, [state.alert])
+
+  // Darkmode: de donkere variabelen staan in tokens.css onder [data-theme='dark']
+  useEffect(() => {
+    document.documentElement.dataset.theme = state.settings.darkMode ? 'dark' : 'light'
+  }, [state.settings.darkMode])
 
   const value = useMemo(() => ({ state, dispatch, now }), [state, now])
   return <PlannerContext.Provider value={value}>{children}</PlannerContext.Provider>

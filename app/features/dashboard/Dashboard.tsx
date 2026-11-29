@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router'
 import { ArrowRight, Bell } from 'lucide-react'
-import { AppShell } from '~/components/layout/AppShell'
-import { SideNav } from '~/components/layout/SideNav'
+import { PageShell } from '~/features/shell/PageShell'
 import { Alert } from '~/components/ui/Alert'
 import { Snackbar } from '~/components/ui/Snackbar'
 import { TextLink } from '~/components/ui/TextLink'
@@ -50,6 +50,7 @@ import {
   type StudyBlockDraft,
 } from '~/features/study-blocks/StudyBlockFormPanel'
 import { NowToast } from '~/features/notifications/NowToast'
+import { calendarTransition } from '~/lib/calendarTransition'
 
 /** Wat er over het dashboard open staat */
 type Overlay =
@@ -67,11 +68,18 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 export function Dashboard() {
   const { state, dispatch, now } = usePlanner()
   const [view, setView] = useState<CalendarView>('Week')
-  const [cursor, setCursor] = useState<ISODate>(now.date)
+  // Vanuit de inbox ("Bekijk in de kalender"): open meteen die les
+  const { state: locationState } = useLocation() as {
+    state: { lessonId?: string; planDeadlineId?: string } | null
+  }
+  const linkedLesson = state.lessons.find((l) => l.id === locationState?.lessonId)
+  const [cursor, setCursor] = useState<ISODate>(linkedLesson?.date ?? now.date)
   const [filters, setFilters] = useState<CalendarFilters>({ lessen: true, deadlines: true, planning: true })
   const [toastOpen, setToastOpen] = useState(true)
   const [dismissedBanner, setDismissedBanner] = useState<string | null>(null)
-  const [overlay, setOverlay] = useState<Overlay | null>(null)
+  const [overlay, setOverlay] = useState<Overlay | null>(
+    linkedLesson ? { type: 'lesson', id: linkedLesson.id } : null,
+  )
   const closeOverlay = useCallback(() => setOverlay(null), [])
 
   /* ---------- Periode ---------- */
@@ -98,16 +106,18 @@ export function Dashboard() {
         ? formatRange(visibleDates[0], visibleDates[6])
         : formatRange(monthStart, monthEnd)
 
-  const step = (direction: 1 | -1) => {
-    if (view === 'Dag') setCursor(addDays(cursor, direction))
-    else if (view === 'Week') setCursor(addDays(cursor, 7 * direction))
-    else setCursor(addMonths(cursor, direction))
-  }
+  const step = (direction: 1 | -1) =>
+    calendarTransition(direction === 1 ? 'next' : 'previous', () => {
+      if (view === 'Dag') setCursor(addDays(cursor, direction))
+      else if (view === 'Week') setCursor(addDays(cursor, 7 * direction))
+      else setCursor(addMonths(cursor, direction))
+    })
 
-  const goToDay = (date: ISODate) => {
-    setCursor(date)
-    setView('Dag')
-  }
+  const goToDay = (date: ISODate) =>
+    calendarTransition('view', () => {
+      setCursor(date)
+      setView('Dag')
+    })
 
   /* ---------- Roosterwijzigingen ---------- */
   const [rangeFrom, rangeTo] =
@@ -149,6 +159,13 @@ export function Dashboard() {
 
   const planForDeadline = (deadline: Deadline) =>
     openForm({ title: `Werken aan ${deadline.title}`, linkedTo: deadlineLabel(deadline) }, deadline.id)
+
+  // Vanaf de vakpagina ("Plan hier tijd voor"): open meteen het formulier
+  useEffect(() => {
+    const deadline = state.deadlines.find((d) => d.id === locationState?.planDeadlineId)
+    if (deadline) planForDeadline(deadline)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- enkel bij het openen van de pagina
+  }, [])
 
   const planAtSlot = (date: ISODate, time: string) =>
     openForm({ date, start: time, end: fromMinutes(Math.min(toMinutes(time) + 120, 22 * 60)) })
@@ -239,7 +256,7 @@ export function Dashboard() {
           key={snackbar.id}
           message={snackbar.message}
           actionLabel={snackbar.undo ? 'Ongedaan maken' : undefined}
-          onAction={() => snackbar.undo && dispatch({ type: 'blocks/restore', blocks: snackbar.undo })}
+          onAction={() => snackbar.undo && dispatch(snackbar.undo)}
         />
       )}
     </>
@@ -257,15 +274,17 @@ export function Dashboard() {
 
   return (
     <>
-      <AppShell
-        nav={<SideNav unreadCount={state.unreadCount} />}
+      <PageShell
+        ownNotifications
         aside={
           <>
             <DeadlinesPanel
               deadlines={state.deadlines}
+              dismissedIds={state.dismissedDeadlineIds}
               now={now}
               onOpen={(deadline, el) => openDeadline(deadline.id, el)}
               onPlan={planForDeadline}
+              onDismiss={(deadline) => dispatch({ type: 'deadline/dismiss', id: deadline.id })}
             />
             <StudyTimePanel blocks={state.blocks} now={now} />
           </>
@@ -276,8 +295,8 @@ export function Dashboard() {
           title={title}
           range={range}
           view={view}
-          onViewChange={setView}
-          onToday={() => setCursor(now.date)}
+          onViewChange={(next) => calendarTransition('view', () => setView(next))}
+          onToday={() => calendarTransition('today', () => setCursor(now.date))}
           onPrevious={() => step(-1)}
           onNext={() => step(1)}
           onPlan={() => openForm({})}
@@ -289,7 +308,7 @@ export function Dashboard() {
         >
           {grid}
         </CalendarPanel>
-      </AppShell>
+      </PageShell>
 
       {selectedLesson && <LessonDetailPanel lesson={selectedLesson} onClose={closeOverlay} />}
 

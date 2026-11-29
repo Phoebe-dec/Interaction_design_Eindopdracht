@@ -11,6 +11,8 @@ type DateBlockProps = {
   tone?: 'deadline' | 'subtle'
   /** Alles gedempt (bv. ingediende deadline) */
   muted?: boolean
+  /** Groen met witte tekst (bv. les van vandaag) */
+  highlight?: boolean
   className?: string
 }
 
@@ -21,6 +23,7 @@ export function DateBlock({
   surface = 'lowest',
   tone = 'deadline',
   muted = false,
+  highlight = false,
   className,
 }: DateBlockProps) {
   return (
@@ -30,6 +33,7 @@ export function DateBlock({
         `date-block--${surface}`,
         `date-block--${tone}`,
         muted && 'date-block--muted',
+        highlight && 'date-block--highlight',
         className,
       )}
     >

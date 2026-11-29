@@ -1,0 +1,24 @@
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border-low);
+}
+
+.tabs__tab {
+  min-height: var(--control-height);
+  margin-bottom: -1px;
+  padding: var(--space-150) var(--space-200);
+  border-bottom: 2px solid transparent;
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.tabs__tab:hover {
+  color: var(--color-text);
+}
+
+.tabs__tab--active {
+  border-bottom-color: var(--color-primary);
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}

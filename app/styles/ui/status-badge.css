@@ -26,3 +26,8 @@
   --badge-bg: var(--color-primary-subtle);
   --badge-text: var(--color-primary-text);
 }
+
+.status-badge--info {
+  --badge-bg: var(--color-info-subtle);
+  --badge-text: var(--color-info-text);
+}

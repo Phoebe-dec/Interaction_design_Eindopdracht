@@ -38,6 +38,21 @@ export type Deadline = {
   platform: string
   /** Datum van indienen (leeg = nog niet ingediend) */
   submittedOn?: ISODate
+  /** Uitleg van de opdracht (vakpagina) */
+  description?: string
+  /** Wat je indient, bv. "PDF + Figma-link" */
+  deliverable?: string
+  /** "groepswerk" of "individueel" */
+  workType?: string
+  /** Voorlopige score na indienen, bv. "16/20" */
+  score?: string
+  /** Toegelaten bestandstypes bij indienen, bv. ["pdf"] (uit "deliverable") */
+  fileTypes?: string[]
+  /** Naast het bestand ook een link, bv. "Figma-link" */
+  linkLabel?: string
+  /** Wat je ingediend hebt */
+  submittedFile?: string
+  submittedLink?: string
 }
 
 /** Figma "Deadline/Item": Te laat, Dringend (< 48 u), Te doen, Ingediend. */
@@ -63,4 +78,35 @@ export type CalendarView = 'Dag' | 'Week' | 'Maand'
 export type Now = {
   date: ISODate
   time: string
+}
+
+/** Soort melding in de inbox (bepaalt icoon en label). Figma: "Inbox/Melding". */
+export type InboxKind = 'lokaal' | 'vervalt' | 'opdracht' | 'feedback' | 'herinnering'
+
+export type InboxMessage = {
+  id: string
+  kind: InboxKind
+  title: string
+  /** Korte zin in de lijst */
+  preview: string
+  /** Volledige tekst in het detail */
+  body: string
+  sender: string
+  date: ISODate
+  time: string
+  read: boolean
+  /** Les waarover de melding gaat (toont tijd + lokaal en "Bekijk in de kalender") */
+  lessonId?: string
+}
+
+/** Instellingen op de profielpagina. Figma: "20 Profiel" → "Instellingen". */
+export type Settings = {
+  /** Studietijd-doel per week in uren */
+  weeklyGoal: number
+  darkMode: boolean
+  rosterAlerts: boolean
+  deadlineReminders: boolean
+  suggestBlocks: boolean
+  /** Profielfoto (pad of object-URL na "Foto wijzigen") */
+  avatar: string
 }

@@ -1,0 +1,111 @@
+/* ==========================================================================
+   PAPER PLANE — animatie bij het indienen van een opdracht (lib/paperPlane.ts)
+   ========================================================================== */
+
+.paper-flight {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-alert) + 10);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Het blaadje papier (eerst zo groot als de kaart) */
+.paper-flight__sheet {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--color-border-low);
+  background-color: var(--color-surface-lowest);
+  will-change: left, top, width, height, transform;
+}
+
+/* Kopie van de kaart: zelfde uiterlijk, maar zonder interactie */
+.paper-flight__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Bovenhoeken die naar het midden vouwen.
+   De scharnier ligt telkens op de schuine lijn van de driehoek. */
+.paper-flight__flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-surface), var(--color-surface-low));
+  opacity: 0;
+}
+
+.paper-flight__flap--left {
+  clip-path: polygon(0 0, 50% 0, 0 50%);
+  transform-origin: 25% 25%;
+}
+
+.paper-flight__flap--right {
+  clip-path: polygon(50% 0, 100% 0, 100% 50%);
+  transform-origin: 75% 25%;
+}
+
+/* Vliegtuigje: volgt het pad via offset-path (gezet in JS) */
+.paper-flight__plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 30px;
+  overflow: visible;
+  offset-anchor: center;
+  offset-rotate: auto;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.16));
+}
+
+.paper-flight__wing {
+  fill: var(--color-surface-lowest);
+  stroke: var(--color-border-high);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.paper-flight__wing--under {
+  fill: var(--color-surface);
+}
+
+.paper-flight__crease {
+  fill: none;
+  stroke: var(--color-border-high);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+/* Stippellijntje achter het vliegtuig */
+.paper-flight__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.paper-flight__trail-line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  opacity: 0.55;
+}
+
+/* Masker dat het spoor meetekent (pathLength = 1) */
+.paper-flight__trail-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+/* Echte kaart is even onzichtbaar terwijl haar kopie wegvliegt */
+.deadline-item--sending {
+  visibility: hidden;
+}

@@ -1,0 +1,46 @@
+/* ==========================================================================
+   PAGE TRANSITION — zachte overgang tussen pagina's (View Transitions API).
+   Links en navigate() krijgen `viewTransition`, React Router start dan
+   document.startViewTransition(). Browsers zonder ondersteuning wisselen
+   gewoon meteen van pagina.
+   ========================================================================== */
+
+/* De zijbalk doet niet mee met de crossfade: hij blijft live staan, zodat
+   je de indicator naar het nieuwe item ziet schuiven. */
+.side-nav {
+  view-transition-name: side-nav;
+}
+
+::view-transition-group(side-nav),
+::view-transition-new(side-nav) {
+  animation: none;
+}
+
+::view-transition-old(side-nav) {
+  display: none;
+}
+
+/* De rest van de pagina: oude pagina vervaagt snel, nieuwe komt zacht in beeld */
+::view-transition-old(root) {
+  animation: page-fade-out 0.16s ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: page-fade-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

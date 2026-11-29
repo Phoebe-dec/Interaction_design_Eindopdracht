@@ -17,9 +17,10 @@ export function NavItem({ to, icon, label, count }: NavItemProps) {
   return (
     <NavLink
       to={to}
-      end
       aria-label={label}
       title={label}
+      viewTransition
+      data-nav-target="item"
       className={({ isActive }) => cx('nav-item', isActive && 'nav-item--active')}
     >
       <Icon icon={icon} size="xl" />

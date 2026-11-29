@@ -1,0 +1,41 @@
+/* ==========================================================================
+   PAGINA'S — gedeelde opbouw van Courses, Studietijd, Inbox en Profiel
+   ========================================================================== */
+
+/* Kolom met kop + kaarten; scrolt zelf als het scherm te laag is */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--layout-gap);
+  min-width: 0;
+  overflow-y: auto;
+  /* Ruimte voor de hover-rand en schaduw van kaarten: een scrollcontainer
+     knipt alles af wat buiten de kaart valt. Netto verschuift er niets. */
+  margin: calc(var(--space-050) * -1);
+  padding: var(--space-050);
+}
+
+/* Kaarten naast elkaar */
+.page__row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--layout-gap);
+}
+
+/* Kaarten in een rij die even hoog zijn */
+.page__row--stretch {
+  align-items: stretch;
+}
+
+.page__row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Witte kaart op een pagina: zelfde opbouw als de kaarten in Figma */
+.page-card {
+  flex-shrink: 0;
+  gap: var(--space-200);
+}

@@ -4,6 +4,7 @@ import { Popover, type AnchorRect } from '~/components/ui/Popover'
 import { StatusBadge } from '~/components/ui/StatusBadge'
 import { InfoRow } from '~/components/ui/InfoRow'
 import { Button } from '~/components/ui/Button'
+import { courseSlug } from '~/data/courseDetails'
 import { formatShortDate } from '~/lib/date'
 import type { Deadline, Now } from '~/data/types'
 import { deadlineRemaining, deadlineStatus } from '~/features/planner/selectors'
@@ -38,7 +39,7 @@ export function DeadlinePopover({ deadline, now, anchor, onClose, onPlan }: Dead
       <InfoRow icon={Building2} value={deadline.course} />
       <InfoRow icon={Clock} value={when} />
       <div className="form__actions">
-        <Link className="button button--primary button--block" to={`/deadlines/${deadline.id}`}>
+        <Link viewTransition className="button button--primary button--block" to={`/courses/${courseSlug(deadline.course)}?tab=opdrachten&opdracht=${encodeURIComponent(deadline.id)}`}>
           Open opdracht
         </Link>
         {status !== 'submitted' && (

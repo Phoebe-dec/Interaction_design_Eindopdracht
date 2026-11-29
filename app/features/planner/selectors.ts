@@ -2,9 +2,9 @@
  * Afgeleide gegevens: alles wat je uit de state kan berekenen
  * (status van deadlines, volgende les, studietijd, overlap, …).
  */
-import { addDays, diffDays, isWeekend, startOfWeek, dayShort, type ISODate } from '~/lib/date'
-import { durationHours, fromMinutes, overlaps, toMinutes } from '~/lib/time'
-import type { Deadline, DeadlineStatus, Lesson, Now, StudyBlock } from '~/data/types'
+import { addDays, diffDays, isWeekend, startOfWeek, dayShort, formatShortDate, formatTitleDate, relativeDayLabel, type ISODate } from '~/lib/date'
+import { durationHours, formatTimeRange, fromMinutes, overlaps, toMinutes } from '~/lib/time'
+import type { Deadline, DeadlineStatus, InboxMessage, Lesson, Now, StudyBlock } from '~/data/types'
 
 /* ---------- Tijd ---------- */
 
@@ -44,8 +44,15 @@ export function deadlineRemaining(deadline: Deadline, now: Now) {
   return `nog ${days} d ${hours} u`
 }
 
-/** Deadlines voor het paneel "Indienen": open eerst (vroegste bovenaan), ingediend achteraan. */
-export function panelDeadlines(deadlines: Deadline[], now: Now) {
+/** Te late en ingediende deadlines kan je uit "Indienen" wegklikken. */
+export const canDismissDeadline = (status: DeadlineStatus) => status === 'late' || status === 'submitted'
+
+/**
+ * Deadlines voor het paneel "Indienen": open eerst (vroegste bovenaan), ingediend achteraan.
+ * Weggeklikte deadlines (dismissedIds) vallen weg.
+ */
+export function panelDeadlines(deadlines: Deadline[], now: Now, dismissedIds: string[] = []) {
+  deadlines = deadlines.filter((d) => !dismissedIds.includes(d.id))
   const open = deadlines
     .filter((d) => !d.submittedOn)
     .sort((a, b) => minutesUntil(a.date, a.time, now) - minutesUntil(b.date, b.time, now))
@@ -158,3 +165,141 @@ export function suggestSlot(lessons: Lesson[], blocks: StudyBlock[], now: Now, l
   }
   return { date: now.date, start: '13:00', end: '15:00' }
 }
+
+/* ---------- Studietijd-pagina (Figma 18) ---------- */
+
+const hoursOf = (blocks: StudyBlock[]) => blocks.reduce((sum, b) => sum + durationHours(b.start, b.end), 0)
+
+/** Vak van een studieblok: "UX Design – Eindopdracht v1" → "UX Design" */
+export const blockCourse = (block: StudyBlock, courseNames: string[]) =>
+  courseNames.find((course) => block.linkedTo.startsWith(course)) ?? block.linkedTo
+
+export type BlockStatus = 'done' | 'missed' | 'planned'
+
+/** Gedaan, gemist (voorbij en niet afgevinkt) of nog gepland */
+export function blockStatus(block: StudyBlock, now: Now): BlockStatus {
+  if (block.done) return 'done'
+  return minutesUntil(block.date, block.end, now) < 0 ? 'missed' : 'planned'
+}
+
+/** Alles voor één week op de studietijd-pagina: per dag, per vak en de blokken zelf. */
+export function studyWeekDetail(blocks: StudyBlock[], anyDayOfWeek: ISODate, courseNames: string[]) {
+  const monday = startOfWeek(anyDayOfWeek)
+  const sunday = addDays(monday, 6)
+  const weekBlocks = blocks
+    .filter((b) => b.date >= monday && b.date <= sunday)
+    .sort((a, b) => a.date.localeCompare(b.date) || toMinutes(a.start) - toMinutes(b.start))
+  const doneBlocks = weekBlocks.filter((b) => b.done)
+
+  const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((date) => {
+    const dayBlocks = weekBlocks.filter((b) => b.date === date)
+    return {
+      date,
+      short: dayShort(date),
+      plannedHours: hoursOf(dayBlocks),
+      studiedHours: hoursOf(dayBlocks.filter((b) => b.done)),
+    }
+  })
+
+  const perCourse = new Map<string, { planned: number; studied: number }>()
+  for (const block of weekBlocks) {
+    const course = blockCourse(block, courseNames)
+    const entry = perCourse.get(course) ?? { planned: 0, studied: 0 }
+    entry.planned += durationHours(block.start, block.end)
+    if (block.done) entry.studied += durationHours(block.start, block.end)
+    perCourse.set(course, entry)
+  }
+
+  const studied = hoursOf(doneBlocks)
+  return {
+    monday,
+    sunday,
+    days,
+    blocks: weekBlocks,
+    planned: hoursOf(weekBlocks),
+    studied,
+    doneCount: doneBlocks.length,
+    /** Gemiddeld per studiedag (ma – vr) */
+    averagePerDay: studied / 5,
+    courses: [...perCourse].map(([course, hours]) => ({ course, ...hours })),
+  }
+}
+
+/* ---------- Courses (Figma 15) ---------- */
+
+/** Overzicht per vak voor de kaart op de Courses-pagina. */
+export function courseSummary(course: string, lessons: Lesson[], deadlines: Deadline[], now: Now) {
+  const courseLessons = lessons.filter((l) => l.course === course)
+  const current = currentLesson(courseLessons, now)
+  const next = nextLesson(courseLessons, now)
+
+  const open = deadlines.filter((d) => d.course === course && !d.submittedOn)
+  const late = open.filter((d) => deadlineStatus(d, now) === 'late').length
+
+  let lessonLine = 'Geen lessen meer gepland'
+  if (current) {
+    lessonLine = `Nu bezig · ${formatTimeRange(current.start, current.end)} · ${current.room}`
+  } else if (next) {
+    const day = diffDays(now.date, next.date) === 0 ? 'vandaag' : `${formatShortDate(next.date)} ·`
+    const place = next.status === 'online' ? 'online' : next.room
+    lessonLine = `Volgende les: ${day} ${next.start} · ${place}`
+  }
+
+  let deadlineLine = 'Geen open opdrachten'
+  if (late > 0) deadlineLine = `${late} opdracht${late > 1 ? 'en' : ''} te laat`
+  else if (open.length > 0) deadlineLine = `${open.length} opdracht${open.length > 1 ? 'en' : ''} open`
+
+  return {
+    course,
+    teacher: courseLessons[0]?.teacher,
+    isNow: Boolean(current),
+    lessonLine,
+    deadlineLine,
+  }
+}
+
+/* ---------- Inbox (Figma 19) ---------- */
+
+export const unreadCount = (messages: InboxMessage[]) => messages.filter((m) => !m.read).length
+
+/** Nieuwste melding bovenaan */
+export const sortedMessages = (messages: InboxMessage[]) =>
+  [...messages].sort((a, b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time))
+
+/** "Vandaag 08:12", "Gisteren 17:40" of "Ma 16 nov" */
+export function messageTime(message: InboxMessage, now: Now) {
+  const diff = diffDays(now.date, message.date)
+  if (diff === 0 || diff === -1) return `${relativeDayLabel(message.date, now.date)} ${message.time}`
+  const short = formatShortDate(message.date)
+  return short.charAt(0).toUpperCase() + short.slice(1)
+}
+
+/** "Donderdag 19 november · 12:30 – 13:45" */
+export const lessonWhen = (lesson: Lesson) =>
+  `${formatTitleDate(lesson.date)} · ${formatTimeRange(lesson.start, lesson.end)}`
+
+/* ---------- Vakpagina (Figma 16, 16b) ---------- */
+
+/** Huidige les (indien bezig) + de volgende lessen van één vak */
+export function upcomingLessons(lessons: Lesson[], course: string, now: Now, count = 3) {
+  return lessons
+    .filter((l) => l.course === course && takesPlace(l) && minutesUntil(l.date, l.end, now) > 0)
+    .sort(byStart)
+    .slice(0, count)
+}
+
+/** Opdrachten van één vak: open (vroegste eerst) en ingediend */
+export function courseDeadlines(deadlines: Deadline[], course: string, now: Now) {
+  const own = deadlines.filter((d) => d.course === course)
+  return {
+    open: own
+      .filter((d) => !d.submittedOn)
+      .sort((a, b) => minutesUntil(a.date, a.time, now) - minutesUntil(b.date, b.time, now)),
+    submitted: own.filter((d) => d.submittedOn).sort((a, b) => b.date.localeCompare(a.date)),
+  }
+}
+
+/* ---------- Modules ---------- */
+
+/** Sleutel van een module in state.doneModules: "ux-design/3" */
+export const moduleKey = (slug: string, week: number) => `${slug}/${week}`

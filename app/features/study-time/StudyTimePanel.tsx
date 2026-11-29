@@ -18,7 +18,7 @@ export function StudyTimePanel({ blocks, now }: StudyTimePanelProps) {
   const { days, studied, planned } = studyWeek(blocks, now)
 
   return (
-    <Panel className="study-time-panel">
+    <Panel className="study-time-panel clickable-card">
       <PanelHeader title="Studietijd deze week" />
 
       <p className="study-time-panel__total" aria-live="polite">
@@ -37,7 +37,7 @@ export function StudyTimePanel({ blocks, now }: StudyTimePanelProps) {
         <LegendItem label="Gestudeerd" color="primary" />
       </div>
 
-      <TextLink to="/studietijd" iconEnd={ArrowRight}>
+      <TextLink to="/studietijd" iconEnd={ArrowRight} className="stretched-link">
         Bekijk studietijd
       </TextLink>
     </Panel>

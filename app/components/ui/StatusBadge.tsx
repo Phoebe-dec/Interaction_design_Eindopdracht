@@ -2,8 +2,8 @@ import { cx } from '~/lib/cx'
 
 type StatusBadgeProps = {
   label: string
-  /** warning = oranje, neutral = grijs, success = groen */
-  tone?: 'warning' | 'neutral' | 'success'
+  /** warning = oranje, neutral = grijs, success = groen, info = blauw */
+  tone?: 'warning' | 'neutral' | 'success' | 'info'
   className?: string
 }
 

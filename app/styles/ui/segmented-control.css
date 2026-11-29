@@ -1,4 +1,5 @@
 .segmented {
+  position: relative; /* referentie voor het schuivende pilletje */
   display: inline-flex;
   gap: var(--space-025);
   padding: var(--space-050);
@@ -7,12 +8,14 @@
 }
 
 .segmented__option {
+  position: relative;
+  z-index: 1; /* boven het pilletje */
   padding: var(--space-075) var(--space-200);
   border-radius: var(--radius-pill);
   font: var(--type-klein-14-medium);
   color: var(--color-text-subtle);
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.25s ease;
 }
 
 .segmented__option:hover {
@@ -20,8 +23,33 @@
 }
 
 .segmented__option--active {
-  background-color: var(--color-surface-lowest);
-  box-shadow: var(--shadow-small);
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
+}
+
+/* Wit pilletje dat naar de gekozen optie schuift */
+.segmented__thumb {
+  position: absolute;
+  top: var(--space-050);
+  bottom: var(--space-050);
+  left: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-lowest);
+  box-shadow: var(--shadow-small);
+  pointer-events: none;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.15, 0.64, 1),
+    width 0.4s cubic-bezier(0.34, 1.15, 0.64, 1);
+}
+
+/* Zolang het pilletje nog niet gemeten is (server-render) */
+.segmented:not(:has(.segmented__thumb)) .segmented__option--active {
+  background-color: var(--color-surface-lowest);
+  box-shadow: var(--shadow-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented__thumb {
+    transition: none;
+  }
 }

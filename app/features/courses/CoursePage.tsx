@@ -1,0 +1,255 @@
+import { useEffect, useState } from 'react'
+import { FileText, Link2 } from 'lucide-react'
+import { useNavigate, useSearchParams } from 'react-router'
+import { Badge } from '~/components/ui/Badge'
+import { IconCircle } from '~/components/ui/IconCircle'
+import { ListRow } from '~/components/ui/ListRow'
+import { PageHeader } from '~/components/ui/PageHeader'
+import { Panel } from '~/components/ui/Panel'
+import { PanelHeader } from '~/components/ui/PanelHeader'
+import { StatusBadge } from '~/components/ui/StatusBadge'
+import { Tabs } from '~/components/ui/Tabs'
+import { COURSE_CREDITS } from '~/data/seed'
+import type { CourseDetail } from '~/data/courseDetails'
+import type { Deadline } from '~/data/types'
+import { DeadlineItem } from '~/features/deadlines/DeadlineItem'
+import { usePlanner } from '~/features/planner/PlannerContext'
+import {
+  courseDeadlines,
+  currentLesson,
+  deadlineCountdown,
+  deadlineRemaining,
+  deadlineStatus,
+  moduleKey,
+  upcomingLessons,
+} from '~/features/planner/selectors'
+import { PageShell } from '~/features/shell/PageShell'
+import { sendPaperPlane } from '~/lib/paperPlane'
+import { AssignmentDetail } from './AssignmentDetail'
+import { LessonRow } from './LessonRow'
+import { SubmitAssignmentPanel } from './SubmitAssignmentPanel'
+import { TeacherCard } from './TeacherCard'
+
+type Tab = 'overzicht' | 'modules' | 'opdrachten' | 'bestanden'
+
+const tabs: Array<{ value: Tab; label: string }> = [
+  { value: 'overzicht', label: 'Overzicht' },
+  { value: 'modules', label: 'Modules' },
+  { value: 'opdrachten', label: 'Opdrachten' },
+  { value: 'bestanden', label: 'Bestanden' },
+]
+
+/** Vakpagina (Figma 16 Overzicht, 16b Opdrachten). Het tabblad staat in de URL (?tab=…). */
+export function CoursePage({ detail }: { detail: CourseDetail }) {
+  const { state, dispatch, now } = usePlanner()
+  const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+  const tab = (tabs.find((t) => t.value === params.get('tab'))?.value ?? 'overzicht') as Tab
+  // ?opdracht=… (vanuit een deadline op het dashboard) opent meteen die opdracht
+  const [selectedId, setSelectedId] = useState<string | null>(() => params.get('opdracht'))
+  /** Opdracht waarvoor het indien-paneel open staat */
+  const [submitting, setSubmitting] = useState<Deadline | null>(null)
+  /** Opdracht die nu als papieren vliegtuigje wegvliegt */
+  const [sendingId, setSendingId] = useState<string | null>(null)
+
+  const courseLessons = state.lessons.filter((l) => l.course === detail.course)
+  const current = currentLesson(courseLessons, now)
+  const lessons = upcomingLessons(state.lessons, detail.course, now)
+  const teacher = courseLessons[0]?.teacher
+  const { open, submitted } = courseDeadlines(state.deadlines, detail.course, now)
+  const selected = [...open, ...submitted].find((d) => d.id === selectedId) ?? open[0] ?? submitted[0]
+  const dueTomorrow = open.filter((d) => deadlineStatus(d, now) === 'urgent').length
+
+  // Vanuit een deadline geopend: de gekozen opdracht in beeld scrollen
+  const linkedId = params.get('opdracht')
+  useEffect(() => {
+    if (!linkedId) return
+    document
+      .querySelector(`[data-deadline-id="${CSS.escape(linkedId)}"]`)
+      ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [linkedId])
+
+  const setTab = (value: Tab) => setParams(value === 'overzicht' ? {} : { tab: value }, { replace: true })
+  const openAssignment = (deadline: Deadline) => {
+    setSelectedId(deadline.id)
+    setTab('opdrachten')
+  }
+  // Het studieblok-formulier staat op het dashboard
+  const planFor = (deadline: Deadline) => navigate('/', { viewTransition: true, state: { planDeadlineId: deadline.id } })
+
+  const deadlineItem = (deadline: Deadline, withSelection: boolean) => (
+    <DeadlineItem
+      key={deadline.id}
+      deadline={deadline}
+      status={deadlineStatus(deadline, now)}
+      countdown={deadlineCountdown(deadline, now)}
+      detailed={withSelection}
+      selected={withSelection && deadline.id === selected?.id}
+      sending={deadline.id === sendingId}
+      onOpen={() => openAssignment(deadline)}
+      onPlan={() => planFor(deadline)}
+    />
+  )
+
+  return (
+    <PageShell>
+      <div className="page">
+        <PageHeader
+          back={{ to: '/courses', label: 'Terug naar mijn vakken', breadcrumb: ['Dashboard', 'Vakken', detail.course] }}
+          subtitle={`Bachelor Multimedia · ${detail.semester} · ${COURSE_CREDITS} studiepunten`}
+          title={detail.course}
+          badge={current ? <Badge>Nu bezig</Badge> : undefined}
+        >
+          <Tabs label="Onderdelen van het vak" tabs={tabs} value={tab} onChange={setTab} />
+        </PageHeader>
+
+        {tab === 'overzicht' && (
+          <div className="page__row">
+            <div className="course-page__main">
+              <Panel padding="lg" className="page-card">
+                <PanelHeader title="Over dit vak" />
+                <p className="course-page__text">{detail.description}</p>
+                <ul className="course-page__goals">
+                  {detail.goals.map((goal) => (
+                    <li key={goal}>{goal}</li>
+                  ))}
+                </ul>
+              </Panel>
+
+              <Panel padding="lg" className="page-card">
+                <PanelHeader title="Volgende lessen" />
+                {lessons.length === 0 ? (
+                  <p className="course-page__empty">Geen lessen meer gepland.</p>
+                ) : (
+                  <ul className="list">
+                    {lessons.map((lesson) => (
+                      <LessonRow
+                        key={lesson.id}
+                        lesson={lesson}
+                        title={detail.lessonType}
+                        isNow={lesson.id === current?.id}
+                      />
+                    ))}
+                  </ul>
+                )}
+              </Panel>
+            </div>
+
+            <div className="course-page__side">
+              <Panel padding="lg" className="page-card">
+                <PanelHeader title="Opdrachten" />
+                {open.length === 0 ? (
+                  <p className="course-page__empty">Geen open opdrachten.</p>
+                ) : (
+                  <ul className="course-page__deadlines">{open.map((d) => deadlineItem(d, false))}</ul>
+                )}
+              </Panel>
+              {teacher && <TeacherCard name={teacher} officeHours={detail.officeHours} />}
+            </div>
+          </div>
+        )}
+
+        {tab === 'opdrachten' && (
+          <div className="page__row">
+            <Panel padding="lg" className="page-card">
+              <PanelHeader
+                title="Opdrachten"
+                action={
+                  dueTomorrow > 0 ? (
+                    <StatusBadge label={`${dueTomorrow} deadline${dueTomorrow > 1 ? 's' : ''} binnenkort`} />
+                  ) : undefined
+                }
+              />
+              {open.length > 0 && (
+                <>
+                  <p className="course-page__section">Nog te doen</p>
+                  <ul className="course-page__deadlines">{open.map((d) => deadlineItem(d, true))}</ul>
+                </>
+              )}
+              {submitted.length > 0 && (
+                <>
+                  <p className="course-page__section">Ingediend</p>
+                  <ul className="course-page__deadlines">{submitted.map((d) => deadlineItem(d, true))}</ul>
+                </>
+              )}
+              {open.length + submitted.length === 0 && (
+                <p className="course-page__empty">Nog geen opdrachten voor dit vak.</p>
+              )}
+            </Panel>
+
+            {selected && (
+              <div className="course-page__side">
+                <AssignmentDetail
+                  deadline={selected}
+                  status={deadlineStatus(selected, now)}
+                  remaining={deadlineRemaining(selected, now)}
+                  onSubmit={() => setSubmitting(selected)}
+                  onPlan={() => planFor(selected)}
+                />
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab === 'modules' && (
+          <Panel padding="lg" className="page-card">
+            <PanelHeader title="Modules" />
+            <ul className="list">
+              {detail.modules.map((module) => {
+                const done = state.doneModules.includes(moduleKey(detail.slug, module.week))
+                return (
+                  <ListRow
+                    key={module.week}
+                    to={`/courses/${detail.slug}/modules/${module.week}`}
+                    leading={<span className="list-row__label">Week {module.week}</span>}
+                    title={module.title}
+                    meta="Theorie + labo"
+                    trailing={
+                      <StatusBadge label={done ? 'Gedaan' : 'Nog te doen'} tone={done ? 'success' : 'neutral'} />
+                    }
+                  />
+                )
+              })}
+            </ul>
+          </Panel>
+        )}
+
+        {tab === 'bestanden' && (
+          <Panel padding="lg" className="page-card">
+            <PanelHeader title="Bestanden" />
+            <ul className="list">
+              {detail.files.map((file) => (
+                <ListRow
+                  key={file.name}
+                  leading={<IconCircle icon={file.type === 'Link' ? Link2 : FileText} />}
+                  title={file.name}
+                  meta={file.type === 'Link' ? 'Externe link' : `${file.type} · ${file.size}`}
+                />
+              ))}
+            </ul>
+          </Panel>
+        )}
+      </div>
+
+      {submitting && (
+        <SubmitAssignmentPanel
+          deadline={submitting}
+          onClose={() => setSubmitting(null)}
+          onSubmit={(file, link) => {
+            const { id } = submitting
+            const card = document.querySelector<HTMLElement>(`[data-deadline-id="${CSS.escape(id)}"]`)
+            setSubmitting(null)
+            setSendingId(id)
+            // De kaart vouwt zich op tot een vliegtuigje; daarna wordt ze echt ingediend
+            sendPaperPlane(card, {
+              onFolded: () => {
+                dispatch({ type: 'deadline/submit', id, date: now.date, file, link })
+                setSendingId(null)
+              },
+            })
+          }}
+        />
+      )}
+    </PageShell>
+  )
+}

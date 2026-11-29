@@ -66,7 +66,7 @@ export function LessonDetailPanel({ lesson, onClose }: LessonDetailPanelProps) {
             Route naar lokaal
           </a>
         )}
-        <Link className="button button--secondary button--block" to={`/courses/${courseSlug(lesson.course)}`}>
+        <Link viewTransition className="button button--secondary button--block" to={`/courses/${courseSlug(lesson.course)}`}>
           Naar het vak
         </Link>
       </div>

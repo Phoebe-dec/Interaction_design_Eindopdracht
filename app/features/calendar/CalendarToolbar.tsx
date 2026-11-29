@@ -35,7 +35,10 @@ export function CalendarToolbar({
         <IconButton icon={ChevronLeft} label={`Vorige ${periodName[view]}`} onClick={onPrevious} />
         <IconButton icon={ChevronRight} label={`Volgende ${periodName[view]}`} onClick={onNext} />
         <p className="calendar-toolbar__range" aria-live="polite">
-          {range}
+          {/* key: bij een nieuwe periode speelt de in-animatie opnieuw */}
+          <span key={range} className="calendar-toolbar__range-text">
+            {range}
+          </span>
         </p>
       </div>
       <SegmentedControl label="Weergave" options={calendarViews} value={view} onChange={onViewChange} />

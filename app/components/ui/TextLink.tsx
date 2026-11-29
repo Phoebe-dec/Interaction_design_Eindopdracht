@@ -35,7 +35,7 @@ export function TextLink({ to, onClick, children, iconStart, iconEnd, size = 'md
 
   if (to) {
     return (
-      <Link to={to} className={classes} onClick={onClick}>
+      <Link viewTransition to={to} className={classes} onClick={onClick}>
         {content}
       </Link>
     )

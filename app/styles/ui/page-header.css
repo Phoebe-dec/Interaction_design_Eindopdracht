@@ -1,0 +1,54 @@
+.page-header {
+  flex-shrink: 0;
+  gap: var(--space-200);
+}
+
+/* Met tabbladen: die staan tegen de onderrand */
+.page-header--with-tabs {
+  padding-bottom: 0;
+}
+
+.page-header__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+  white-space: pre;
+}
+
+.page-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.page-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  min-width: 0;
+}
+
+.page-header__subtitle {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.page-header__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+}
+
+.page-header__title {
+  font: var(--type-kop-32-bold);
+  color: var(--color-text);
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}

@@ -29,3 +29,10 @@
 .date-block--muted .date-block__date {
   color: var(--color-text-subtle);
 }
+
+.date-block--highlight { background-color: var(--color-primary); }
+
+.date-block--highlight .date-block__day,
+.date-block--highlight .date-block__date {
+  color: var(--color-text-inverse);
+}

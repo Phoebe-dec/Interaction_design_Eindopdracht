@@ -20,3 +20,8 @@
   min-height: 0;
   overflow: hidden; /* geen scrollbar in de kolom zelf: de Indienen-lijst scrolt */
 }
+
+/* Zonder rechterkolom neemt de inhoud de volle breedte */
+.app-shell--no-aside {
+  grid-template-columns: var(--layout-nav-width) minmax(0, 1fr);
+}

@@ -1,12 +1,31 @@
 import { addDays, diffDays, weekdayIndex, type ISODate } from '~/lib/date'
-import type { Deadline, Lesson, Now, RosterChange, StudyBlock } from './types'
+import type { Deadline, InboxMessage, Lesson, Now, RosterChange, Settings, StudyBlock } from './types'
 
 /** Startdata voor de demo (zoals in het Figma-design, week 47 van 2026). */
 
 export const user = {
   firstName: 'Phoebe',
-  unreadCount: 3,
+  studentNumber: 'LMAO123',
+  email: 'phoebe.deceuninck@student.howest.be',
+  campus: 'Kortrijk Weide',
+  programme: 'Multimedia & Creative Technology',
+  /** Regel onder de naam op de profielpagina */
+  tagline: 'Bachelor Multimedia & Creative Technology · 2e jaar · Campus Kortrijk',
+  academicYear: '2026-27',
+  credits: { programme: 180, earnedBefore: 60, enrolled: 60 },
 }
+
+export const initialSettings: Settings = {
+  weeklyGoal: 9,
+  darkMode: false,
+  rosterAlerts: true,
+  deadlineReminders: true,
+  suggestBlocks: false,
+  avatar: '/images/avatar.jpg',
+}
+
+/** Studiepunten per vak */
+export const COURSE_CREDITS = 6
 
 /** Standaard "nu" van de demo: donderdag 19 november, 10:15. */
 export const DEFAULT_NOW: Now = { date: '2026-11-19', time: '10:15' }
@@ -65,11 +84,41 @@ export const incomingRosterChanges: RosterChange[] = [
 ]
 
 export const initialDeadlines: Deadline[] = [
-  { id: 'd1', title: 'Data Analysis – opdracht 2', course: 'Data Analysis', date: '2026-11-17', time: '12:00', platform: 'Leho' },
-  { id: 'd2', title: 'Eindopdracht v1', course: 'UX Design', date: '2026-11-20', time: '23:59', platform: 'Leho' },
-  { id: 'd3', title: 'Reflectieverslag UX', course: 'UX Design', date: '2026-11-25', time: '23:59', platform: 'Leho' },
-  { id: 'd4', title: 'Data Analysis – opdracht 3', course: 'Data Analysis', date: '2026-11-23', time: '12:00', platform: 'Leho', submittedOn: '2026-11-18' },
-  { id: 'd5', title: "Persona's", course: 'UX Design', date: '2026-11-06', time: '23:59', platform: 'Leho', submittedOn: '2026-11-05' },
+  {
+    id: 'd1', title: 'Data Analysis – opdracht 2', course: 'Data Analysis', date: '2026-11-17', time: '12:00', platform: 'Leho',
+    workType: 'individueel', deliverable: 'Jupyter notebook (.ipynb)', fileTypes: ['ipynb'],
+    description: 'Analyseer de dataset over fietsgebruik in Kortrijk en beantwoord de vijf onderzoeksvragen met grafieken.',
+  },
+  {
+    id: 'd2', title: 'Eindopdracht v1', course: 'UX Design', date: '2026-11-20', time: '23:59', platform: 'Leho',
+    workType: 'groepswerk', deliverable: 'PDF + Figma-link', fileTypes: ['pdf'], linkLabel: 'Figma-link',
+    description: 'Werk een klikbaar prototype uit voor je studiedashboard en lever een korte toelichting in (max. 2 pagina’s).',
+  },
+  {
+    id: 'd3', title: 'Reflectieverslag UX', course: 'UX Design', date: '2026-11-25', time: '23:59', platform: 'Leho',
+    workType: 'individueel', deliverable: 'PDF', fileTypes: ['pdf'],
+    description: 'Reflecteer in maximaal 1000 woorden op je ontwerpproces en wat je zou veranderen na de usability test.',
+  },
+  {
+    id: 'd4', title: 'Data Analysis – opdracht 3', course: 'Data Analysis', date: '2026-11-23', time: '12:00', platform: 'Leho', submittedOn: '2026-11-18',
+    workType: 'individueel', deliverable: 'Jupyter notebook (.ipynb)', fileTypes: ['ipynb'], submittedFile: 'opdracht3_regressie.ipynb',
+    description: 'Bouw een regressiemodel en bespreek de resultaten in een korte paragraaf.',
+  },
+  {
+    id: 'd5', title: "Persona's en klantreis", course: 'UX Design', date: '2026-11-06', time: '23:59', platform: 'Leho', submittedOn: '2026-11-05', score: '16/20',
+    workType: 'groepswerk', deliverable: 'PDF', fileTypes: ['pdf'], submittedFile: 'personas_klantreis.pdf',
+    description: 'Maak twee persona’s en een klantreis op basis van je interviews.',
+  },
+  {
+    id: 'd6', title: 'Usability test – rapport', course: 'UX Design', date: '2026-12-11', time: '17:00', platform: 'Leho',
+    workType: 'groepswerk', deliverable: 'PDF', fileTypes: ['pdf'],
+    description: 'Test je prototype met vijf gebruikers en verwerk de resultaten in een rapport met verbeterpunten.',
+  },
+  {
+    id: 'd7', title: 'Portfolio-website', course: 'Frontend Development', date: '2026-12-04', time: '23:59', platform: 'GitHub',
+    workType: 'individueel', deliverable: 'ZIP-bestand + live link', fileTypes: ['zip'], linkLabel: 'Live link',
+    description: 'Bouw een responsive portfolio-website met minstens drie pagina’s en zet ze online.',
+  },
 ]
 
 export const initialStudyBlocks: StudyBlock[] = [
@@ -86,3 +135,55 @@ export const initialStudyBlocks: StudyBlock[] = [
 /** Label van een deadline in de keuzelijst "Vak of opdracht". */
 export const deadlineLabel = (deadline: Deadline) =>
   deadline.title.startsWith(deadline.course) ? deadline.title : `${deadline.course} – ${deadline.title}`
+
+/**
+ * Meldingen in de inbox (Figma 19). De melding "Lokaal gewijzigd" komt er
+ * tijdens de demo bij zodra de roosterwijziging binnenkomt.
+ */
+export const initialMessages: InboxMessage[] = [
+  {
+    id: 'm-vervalt',
+    kind: 'vervalt',
+    title: 'Les vervalt · Data Analysis',
+    preview: 'De les van vrijdag 20 november (09:00) vervalt.',
+    body: 'De les Data Analysis van vrijdag 20 november gaat niet door. Je hoeft die ochtend niet naar de campus te komen. De leerstof wordt in de volgende les ingehaald.',
+    sender: 'Sarah Peeters',
+    date: '2026-11-18',
+    time: '17:40',
+    read: false,
+    lessonId: '2026-11-20-data-analysis-0900',
+  },
+  {
+    id: 'm-opdracht',
+    kind: 'opdracht',
+    title: 'Nieuwe opdracht · UX Design',
+    preview: '"Usability test – rapport" staat online. Deadline vr 11 december.',
+    body: 'De opdracht "Usability test – rapport" staat online op Leho. Je dient ze in voor vrijdag 11 december om 23:59. Je vindt de opgave en het beoordelingsformulier bij de vakpagina.',
+    sender: 'Jonas Maes',
+    date: '2026-11-18',
+    time: '10:05',
+    read: false,
+  },
+  {
+    id: 'm-feedback',
+    kind: 'feedback',
+    title: "Feedback · Persona's en klantreis",
+    preview: 'Je opdracht is beoordeeld: 16/20.',
+    body: "Je opdracht \"Persona's en klantreis\" is beoordeeld: 16/20. De feedback van je docent staat bij de opdracht op Leho.",
+    sender: 'Jonas Maes',
+    date: '2026-11-16',
+    time: '14:20',
+    read: true,
+  },
+  {
+    id: 'm-herinnering',
+    kind: 'herinnering',
+    title: 'Herinnering · Eindopdracht v1',
+    preview: 'Nog 2 dagen tot de deadline van vrijdag 23:59.',
+    body: 'Je hebt nog 2 dagen om Eindopdracht v1 in te dienen. De deadline is vrijdag 20 november om 23:59 op Leho.',
+    sender: 'Planning',
+    date: '2026-11-18',
+    time: '08:00',
+    read: true,
+  },
+]

@@ -104,3 +104,28 @@
   font-weight: var(--font-weight-bold);
   color: var(--deadline-countdown);
 }
+
+.deadlines-panel__empty {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+/* Kruisje rechtsboven bij te laat / ingediend */
+.deadline-item {
+  position: relative;
+}
+
+.deadline-item__dismiss {
+  position: absolute;
+  top: var(--space-050);
+  right: var(--space-050);
+}
+
+/* Titel loopt niet onder het kruisje */
+.deadline-item:has(.deadline-item__dismiss) .deadline-item__info {
+  padding-right: var(--space-250);
+}
+
+.deadline-item--selected {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}

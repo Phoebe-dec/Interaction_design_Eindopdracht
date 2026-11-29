@@ -1,0 +1,31 @@
+/* ==========================================================================
+   SCORES — ScoresPage, ScoreTable (Figma 20b)
+   ========================================================================== */
+
+/* Brede tabel: scrolt horizontaal op een smal scherm */
+.scores-page__table {
+  overflow-x: auto;
+}
+
+.score-table__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  padding: 10px var(--space-150);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.score-table__group-title {
+  font: var(--type-tekst-14-bold);
+  color: var(--color-text);
+}
+
+.score-table__group-meta {
+  flex: 1;
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+}

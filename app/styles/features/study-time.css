@@ -72,3 +72,8 @@
   font: var(--type-klein-12-medium);
   color: var(--color-text-subtle);
 }
+
+/* Geen grijze rand bij hover op de kaart; de pijl-animatie van de link blijft */
+.study-time-panel.clickable-card:hover {
+  box-shadow: none;
+}

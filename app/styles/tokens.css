@@ -41,6 +41,10 @@
   --color-surface-highest: #2a2a2e; /* donkere snackbar */
   --color-overlay-scrim: rgb(16 18 20 / 0.32);
 
+  /* ---------- Kleuren: schakelaar ---------- */
+  --color-control-off: #85858d;
+  --color-control-knob: #ffffff;
+
   /* ---------- Spacing ---------- */
   --space-025: 2px;
   --space-050: 4px;
@@ -50,6 +54,7 @@
   --space-200: 16px;
   --space-250: 20px;
   --space-300: 24px;
+  --space-400: 32px;
 
   /* ---------- Radius ---------- */
   --radius-sm: 4px;
@@ -70,7 +75,9 @@
   --font-size-200: 16px;
   --font-size-300: 18px;
   --font-size-400: 24px;
+  --font-size-450: 28px;
   --font-size-500: 32px;
+  --font-size-350: 20px;
   --font-size-small: 12px;
 
   --font-weight-regular: 400;
@@ -90,6 +97,16 @@
     normal var(--font-heading);
   --type-titel-16-semibold: var(--font-weight-semibold) var(--font-size-200) /
     normal var(--font-heading);
+  --type-kop-28-bold: var(--font-weight-bold) var(--font-size-450) / normal
+    var(--font-heading);
+  --type-kop-20-bold: var(--font-weight-bold) var(--font-size-350) / normal
+    var(--font-heading);
+  --type-tekst-16-medium: var(--font-weight-medium) var(--font-size-200) /
+    normal var(--font-text);
+  --type-tekst-14-regular: var(--font-weight-regular) var(--font-size-100) /
+    normal var(--font-text);
+  --type-tekst-14-regular-lh22: var(--font-weight-regular) var(--font-size-100) /
+    22px var(--font-text);
   --type-kop-24-bold-lh30: var(--font-weight-bold) var(--font-size-400) / 30px
     var(--font-heading);
   --type-tekst-14-bold: var(--font-weight-bold) var(--font-size-100) / normal
@@ -163,4 +180,44 @@
   --chart-hour-height: 30px; /* 30px per uur */
   --chart-height: 96px;
   --chart-bar-width: 12px;
+}
+
+/* ==========================================================================
+   DARKMODE — waarden uit de Figma-schermen "… – Dark".
+   Wordt aangezet via <html data-theme="dark"> (Profiel → Instellingen).
+   ========================================================================== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #2a9c8d;
+  --color-primary-text: #98d6ca;
+  --color-primary-subtle: #173c37;
+
+  --color-text: #f2f4f7;
+  --color-text-muted: #c3c5c9;
+  --color-text-subtle: #929599;
+  --color-text-inverse: #1d2126;
+
+  --color-surface-page: #121518;
+  --color-surface-lowest: #1d2126;
+  --color-surface-low: #24282d;
+  --color-surface: #2b3035;
+
+  --color-border: #40454b;
+  --color-border-low: #30353a;
+  --color-border-high: #64676c;
+
+  --color-deadline-text: #f3a680;
+  --color-deadline-subtle: #3e261b;
+  --color-planning-text: #bba8f6;
+  --color-planning-subtle: #2d2748;
+  /* Niet in Figma: afgeleid van de andere donkere tinten */
+  --color-info-text: #9cc4f0;
+  --color-info-subtle: #1b2c40;
+
+  --color-surface-highest: #f2f4f7; /* snackbar wordt licht op donker */
+  --color-overlay-scrim: rgb(0 0 0 / 0.5);
+
+  --color-control-off: #6b7178;
+  --color-control-knob: #f2f4f7;
 }

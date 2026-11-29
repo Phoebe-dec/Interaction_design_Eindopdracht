@@ -1,0 +1,50 @@
+/* Lijst van ListRows */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  padding: var(--space-150);
+  border: 1px solid var(--color-border-low);
+  border-radius: var(--radius-l);
+}
+
+.list-row--filled {
+  border-color: transparent;
+  background-color: var(--color-surface-low);
+}
+
+.list-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.list-row__title {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}
+
+.list-row__meta {
+  font: var(--type-klein-12-regular);
+  color: var(--color-text-subtle);
+}
+
+.list-row .status-badge {
+  align-self: center;
+}
+
+/* Vaste breedte voor een tekst links, bv. "ma 16" of "Week 3" */
+.list-row__label {
+  flex-shrink: 0;
+  width: 56px;
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text-subtle);
+}

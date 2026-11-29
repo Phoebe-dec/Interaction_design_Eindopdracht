@@ -3,7 +3,8 @@ import { cx } from '~/lib/cx'
 type AvatarProps = {
   src: string
   alt: string
-  size?: 'sm' | 'md'
+  /** sm = 36px (zijbalk), md = 48px, xl = 160px (profiel) */
+  size?: 'sm' | 'md' | 'xl'
   className?: string
 }
 

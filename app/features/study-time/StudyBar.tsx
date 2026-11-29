@@ -1,19 +1,22 @@
 import type { CSSProperties } from 'react'
+import { cx } from '~/lib/cx'
 import { formatHours } from '~/lib/time'
 
 type StudyBarProps = {
   short: string
   plannedHours: number
   studiedHours: number
+  /** Vandaag: label in het vet */
+  isToday?: boolean
 }
 
 /** Eén dag in de grafiek: staaf "gepland" + staaf "gestudeerd". Figma: "Grafiek/Dag". */
-export function StudyBar({ short, plannedHours, studiedHours }: StudyBarProps) {
+export function StudyBar({ short, plannedHours, studiedHours, isToday = false }: StudyBarProps) {
   const style = { '--planned': plannedHours, '--studied': studiedHours } as CSSProperties
 
   return (
     <li
-      className="study-bar"
+      className={cx('study-bar', isToday && 'study-bar--today')}
       style={style}
       aria-label={`${short}: ${formatHours(studiedHours)} van ${formatHours(plannedHours)} uur gestudeerd`}
     >

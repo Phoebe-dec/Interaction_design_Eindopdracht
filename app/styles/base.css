@@ -69,3 +69,29 @@ ol {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- Klikbare kaart ----------
+   Zet .clickable-card op de kaart en .stretched-link op de link of knop die
+   de hele kaart moet bedienen. Andere knoppen in de kaart blijven bovenop. */
+.clickable-card {
+  position: relative;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+
+.clickable-card:hover {
+  box-shadow: var(--shadow-small), 0 0 0 1px var(--color-border);
+}
+
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+:where(.clickable-card) :where(a, button):not(.stretched-link) {
+  position: relative;
+  z-index: 1;
+}

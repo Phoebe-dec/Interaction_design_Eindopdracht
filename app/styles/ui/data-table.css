@@ -1,0 +1,44 @@
+/* Tabel met grijze kop en dunne lijnen tussen de rijen. Figma: "Tabel/Kop" + "Tabel/Rij". */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-table th,
+.data-table td {
+  height: 48px;
+  padding: 0 var(--space-150);
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Kop */
+.data-table thead th {
+  height: 44px;
+  background-color: var(--color-surface-low);
+  font: var(--type-label-12-bold);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+}
+
+.data-table thead th:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.data-table thead th:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+/* Rijen */
+.data-table td {
+  border-bottom: 1px solid var(--color-border-low);
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text);
+}
+
+.data-table__number { text-align: right !important; }
+.data-table__strong { font-weight: var(--font-weight-semibold) !important; }
+.data-table__muted { color: var(--color-text-subtle) !important; }
+
+/* Groepsrij (bv. per academiejaar) */
+.data-table__group th {
+  height: auto;
+  padding: var(--space-050) 0 0;
+}
