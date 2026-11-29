@@ -76,9 +76,13 @@ export function PlannerProvider({ now, simulateRosterChange = true, children }: 
     return () => clearTimeout(timer)
   }, [state.alert])
 
-  // Darkmode: de donkere variabelen staan in tokens.css onder [data-theme='dark']
+  // Darkmode: standaard (null) volgt de app het besturingssysteem via
+  // color-scheme + light-dark() in tokens.css. Zet je de schakelaar in
+  // Profiel, dan wint die keuze via <html data-theme="…">.
   useEffect(() => {
-    document.documentElement.dataset.theme = state.settings.darkMode ? 'dark' : 'light'
+    const root = document.documentElement
+    if (state.settings.darkMode === null) delete root.dataset.theme
+    else root.dataset.theme = state.settings.darkMode ? 'dark' : 'light'
   }, [state.settings.darkMode])
 
   const value = useMemo(() => ({ state, dispatch, now }), [state, now])

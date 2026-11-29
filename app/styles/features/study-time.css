@@ -34,8 +34,8 @@
   gap: var(--space-200);
 }
 
-/* ---------- StudyBar ----------
-   Hoogte = aantal uren × --chart-hour-height (30px per uur) */
+/* ---------- StudyBar (custom SVG) ----------
+   De hoogtes worden in StudyBar.tsx berekend (uren × px per uur). */
 .study-bar {
   display: flex;
   flex-direction: column;
@@ -44,28 +44,40 @@
   width: 36px;
 }
 
-.study-bar__bars {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-050);
-  height: var(--chart-height);
+.study-bar__chart {
+  overflow: visible;
 }
 
 .study-bar__bar {
-  width: var(--chart-bar-width);
-  border-radius: var(--radius-sm);
+  /* Groeit/krimpt vloeiend bij een nieuwe waarde (bv. blok afgevinkt,
+     andere week). y + height zijn hier CSS-eigenschappen van <rect>;
+     de waarden komen als variabelen uit StudyBar.tsx. */
+  y: var(--bar-y);
+  height: var(--bar-h);
+  transition:
+    y 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* min(): een staaf wordt nooit hoger dan de grafiek */
+/* Bij het verschijnen groeien de staven vanaf de onderkant */
+@starting-style {
+  .study-bar__bar {
+    y: var(--chart-h);
+    height: 0;
+  }
+}
+
+/* Lichte staaf: dunne rand in de hoofdkleur, zodat hij ook 3:1 contrast
+   heeft met de achtergrond (WCAG 1.4.11, grafische elementen) */
 .study-bar__bar--planned {
-  height: min(var(--chart-height), calc(var(--planned) * var(--chart-hour-height)));
-  background-color: var(--color-primary-subtle);
+  fill: var(--color-primary-subtle);
+  stroke: var(--color-primary);
+  stroke-width: 1;
 }
 
 .study-bar__bar--studied {
-  height: min(var(--chart-height), calc(var(--studied) * var(--chart-hour-height)));
-  transition: height 0.3s ease;
-  background-color: var(--color-primary);
+  fill: var(--color-primary);
+  transition-delay: 0.08s;
 }
 
 .study-bar__label {
@@ -73,6 +85,11 @@
   color: var(--color-text-subtle);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .study-bar__bar {
+    transition: none;
+  }
+}
 /* Geen grijze rand bij hover op de kaart; de pijl-animatie van de link blijft */
 .study-time-panel.clickable-card:hover {
   box-shadow: none;

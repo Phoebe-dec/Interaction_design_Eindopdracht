@@ -77,9 +77,9 @@ export function StudyTimePage() {
                 </div>
               }
             />
-            <ul className="study-chart">
+            <ul className="study-chart" aria-label="Studietijd per dag">
               {week.days.map((day) => (
-                <StudyBar key={day.date} {...day} isToday={day.date === now.date} />
+                <StudyBar key={day.date} {...day} isToday={day.date === now.date} size="lg" />
               ))}
             </ul>
           </Panel>

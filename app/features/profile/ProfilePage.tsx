@@ -8,6 +8,7 @@ import { user } from '~/data/seed'
 import type { Settings } from '~/data/types'
 import { usePlanner } from '~/features/planner/PlannerContext'
 import { PageShell } from '~/features/shell/PageShell'
+import { usePrefersDark } from '~/lib/usePrefersDark'
 import { NumberTile } from '~/components/ui/NumberTile'
 import { ProfileField } from './ProfileField'
 import { ProfileHero } from './ProfileHero'
@@ -16,7 +17,7 @@ import { SettingRow } from './SettingRow'
 type ToggleKey = 'darkMode' | 'rosterAlerts' | 'deadlineReminders' | 'suggestBlocks'
 
 const toggles: Array<{ key: ToggleKey; title: string; description: string }> = [
-  { key: 'darkMode', title: 'Darkmode', description: 'Donkere kleuren, rustiger voor je ogen ’s avonds' },
+  { key: 'darkMode', title: 'Darkmode', description: 'Donkere kleuren, rustiger voor je ogen ’s avonds. Volgt standaard je systeem' },
   { key: 'rosterAlerts', title: 'Roosterwijzigingen', description: 'Melding bij lokaal- of uurwijziging' },
   { key: 'deadlineReminders', title: 'Deadline-herinneringen', description: '2 dagen en 1 dag op voorhand' },
   { key: 'suggestBlocks', title: 'Studieblokken voorstellen', description: 'Vrije momenten tonen in je kalender' },
@@ -26,6 +27,7 @@ const toggles: Array<{ key: ToggleKey; title: string; description: string }> = [
 export function ProfilePage() {
   const { state, dispatch } = usePlanner()
   const { settings } = state
+  const prefersDark = usePrefersDark()
   const update = (changes: Partial<Settings>) => dispatch({ type: 'settings/update', settings: changes })
   const { programme, earnedBefore, enrolled } = user.credits
 
@@ -93,7 +95,7 @@ export function ProfilePage() {
                   control={
                     <Switch
                       label={toggle.title}
-                      checked={settings[toggle.key]}
+                      checked={settings[toggle.key] ?? prefersDark}
                       onChange={(checked) => update({ [toggle.key]: checked })}
                     />
                   }

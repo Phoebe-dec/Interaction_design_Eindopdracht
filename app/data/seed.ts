@@ -17,7 +17,7 @@ export const user = {
 
 export const initialSettings: Settings = {
   weeklyGoal: 9,
-  darkMode: false,
+  darkMode: null, // volgt prefers-color-scheme tot je de schakelaar gebruikt
   rosterAlerts: true,
   deadlineReminders: true,
   suggestBlocks: false,

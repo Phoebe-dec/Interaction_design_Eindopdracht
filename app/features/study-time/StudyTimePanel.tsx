@@ -26,7 +26,7 @@ export function StudyTimePanel({ blocks, now }: StudyTimePanelProps) {
         <span className="study-time-panel__planned">van {formatHours(planned)} u gepland</span>
       </p>
 
-      <ul className="study-time-panel__chart">
+      <ul className="study-time-panel__chart" aria-label="Studietijd per dag">
         {days.map((day) => (
           <StudyBar key={day.date} {...day} />
         ))}

@@ -95,3 +95,19 @@ ol {
   position: relative;
   z-index: 1;
 }
+
+/* ---------- Minder beweging ----------
+   Vangnet voor alle animaties en transitions in de app: wie in zijn
+   besturingssysteem "minder beweging" kiest, krijgt alles meteen te zien.
+   (Componenten met een eigen alternatief regelen dat zelf ook nog.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

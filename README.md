@@ -1,87 +1,87 @@
-# Welcome to React Router!
+# Studieplanner — Eindopdracht Interaction Design
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Dashboard voor studenten: lessenrooster (dag / week / maand), deadlines,
+studietijd, vakken, inbox en profiel. Gebouwd met React Router (React 19)
+en gewone CSS met design tokens. Alle mock data staat in [`app/data/`](app/data/)
+(`seed.ts`, `courseDetails.ts`, `moduleContent.ts`, `scores.ts`) en wordt via
+React components gerenderd.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
-
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Opstarten
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+De app draait op <http://localhost:5173>.
 
-## Building for Production
+Productiebuild: `npm run build` en daarna `npm run start`.
 
-Create a production build:
+## De 2 interacties
 
-```bash
-npm run build
-```
+1. **Studieblok afvinken → de grafiek groeit mee** (dashboard)
+   Klik op een studieblok in de kalender → *Markeer als gedaan*. De staaf
+   "Gestudeerd" in *Studietijd deze week* groeit vloeiend naar de nieuwe
+   hoogte. Ook op de pagina *Studietijd* groeien de staven bij het wisselen van
+   week. De grafiek is een eigen SVG
+   ([`StudyBar.tsx`](app/features/study-time/StudyBar.tsx),
+   [`study-time.css`](app/styles/features/study-time.css)).
+2. **Opdracht indienen → papieren vliegtuigje** (vakpagina)
+   Bij het indienen van een opdracht vouwt de kaart zich op tot een papieren
+   vliegtuigje dat met een boog wegvliegt
+   ([`paperPlane.ts`](app/lib/paperPlane.ts),
+   [`paper-plane.css`](app/styles/features/paper-plane.css)).
 
-## Deployment
+Extra: de actieve achtergrond in de navigatie schuift naar het nieuwe item en
+verandert onderweg van vorm, de Dag / Week / Maand-schakelaar heeft een
+schuivende "thumb", en studieblokken kun je verslepen in de kalender.
 
-### Docker Deployment
+## De 2 nieuwe CSS features
 
-To build and run using Docker:
+1. **`:has()`**
+   - [`side-nav.css`](app/styles/layout/side-nav.css): zolang de schuivende
+     indicator nog niet bestaat (eerste render op de server), tonen de items
+     zelf hun actieve kleur: `.side-nav:not(:has(.side-nav__indicator))`.
+   - [`deadlines.css`](app/styles/features/deadlines.css): een deadline met een
+     wegklik-knop krijgt rechts ruimte, zodat de titel niet onder het kruisje
+     loopt: `.deadline-item:has(.deadline-item__dismiss)`.
+   - [`file-input.css`](app/styles/ui/file-input.css): focusring op de zichtbare
+     knop als het verborgen bestandsveld focus heeft.
+2. **`oklch()` + `color-mix()`**
+   - [`tokens.css`](app/styles/tokens.css): alle grijzen zijn
+     `oklch(lichtheid chroma 183)`. Tint 183 is de tint van de hoofdkleur, met
+     een heel kleine chroma: zo zit er een klein beetje van het groen in de
+     grijswaarden, terwijl de lichtheid (en dus het contrast) gelijk blijft.
+   - `--color-hover-tint: color-mix(in oklch, var(--color-text) 8%, transparent)`:
+     één hoverkleur die werkt op een lichte én een donkere achtergrond.
 
-```bash
-docker build -t my-app .
+Ook gebruikt (niet als een van de 2 meegeteld): `light-dark()` voor het thema
+en `@starting-style` om de staven van de grafiek te laten groeien bij het
+verschijnen.
 
-# Run the container
-docker run -p 3000:3000 my-app
-```
+## View transitions
 
-The containerized application can be deployed to any platform that supports Docker, including:
+- **Kalender** ([`calendarTransition.ts`](app/lib/calendarTransition.ts),
+  [`calendar-transition.css`](app/styles/features/calendar-transition.css)):
+  bij het wisselen tussen Dag / Week / Maand vloeit het raster in elkaar over;
+  bij *vorige / volgende* schuift het raster opzij. Enkel het kalenderraster
+  animeert (`view-transition-name: calendar-grid`).
+- **Tussen pagina's** ([`page-transition.css`](app/styles/layout/page-transition.css)):
+  de links in de navigatie hebben `viewTransition`, de pagina vervaagt zacht.
+  De zijbalk doet niet mee zodat je de indicator ziet schuiven.
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+Bij `prefers-reduced-motion: reduce` worden alle overgangen overgeslagen.
 
-### DIY Deployment
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+## Afwijkingen van het design (Figma)
 
-Make sure to deploy the output of `npm run build`
+- **Grijswaarden**: iets naar het groen getrokken (zie hierboven), lichtheid
+  ongewijzigd. In het donkere thema zijn *meta-tekst* en *randen (hoog)* een
+  tikje lichter om aan het contrast te voldoen.
+- **Grafiek**: de lichte staaf "Gepland" (en het blokje in de legende) heeft
+  een dunne rand in de hoofdkleur, zodat hij 3:1 contrast heeft met de
+  achtergrond.
+- **Teller-badge** in de navigatie: 12px in plaats van 11px (minimum
+  tekstgrootte).
 
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+- **Mobiele versie**: in figma is er geen mobiele versie.

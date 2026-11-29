@@ -16,11 +16,13 @@
 }
 
 .badge--counter {
-  min-width: 18px;
-  height: 18px;
+  /* em: groeit mee als de gebruiker een grotere lettergrootte kiest */
+  min-width: 1.5em;
+  height: 1.5em;
   padding: 0 var(--space-050);
   border: 2px solid var(--color-surface-lowest);
   background-color: var(--color-deadline-text);
   color: var(--color-text-inverse);
-  font-size: 11px;
+  font-size: var(--font-size-small); /* minimum 12px */
+  line-height: 1;
 }

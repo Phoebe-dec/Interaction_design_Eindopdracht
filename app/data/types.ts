@@ -103,7 +103,8 @@ export type InboxMessage = {
 export type Settings = {
   /** Studietijd-doel per week in uren */
   weeklyGoal: number
-  darkMode: boolean
+  /** null = volg het besturingssysteem */
+  darkMode: boolean | null
   rosterAlerts: boolean
   deadlineReminders: boolean
   suggestBlocks: boolean
