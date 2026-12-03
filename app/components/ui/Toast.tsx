@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { X, type LucideIcon } from 'lucide-react'
 import { cx } from '~/lib/cx'
+import { playExit } from '~/lib/exitAnimation'
 import { Icon } from './Icon'
 import { IconButton } from './IconButton'
 
@@ -18,7 +19,10 @@ type ToastProps = {
   className?: string
 }
 
-/** Melding met icoon, tekst, actie en sluitknop. Figma: "Toast – …". */
+/**
+ * Melding met icoon, tekst, actie en sluitknop. Figma: "Toast – …".
+ * Sluiten: de melding zakt eerst naar beneden weg, daarna pas onClose.
+ */
 export function Toast({
   icon,
   tone = 'active',
@@ -29,8 +33,10 @@ export function Toast({
   onClose,
   className,
 }: ToastProps) {
+  const ref = useRef<HTMLDivElement>(null)
+
   return (
-    <div role="status" className={cx('toast', `toast--${tone}`, className)}>
+    <div ref={ref} role="status" className={cx('toast', `toast--${tone}`, className)}>
       <span className="toast__icon">
         <Icon icon={icon} size="lg" />
       </span>
@@ -40,7 +46,7 @@ export function Toast({
         {description && <p className="toast__description">{description}</p>}
       </div>
       {action}
-      {onClose && <IconButton icon={X} label="Sluiten" onClick={onClose} />}
+      {onClose && <IconButton icon={X} label="Sluiten" onClick={() => playExit(ref.current, 'exit-down', onClose)} />}
     </div>
   )
 }

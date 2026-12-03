@@ -2,7 +2,8 @@
    PAGINA'S — gedeelde opbouw van Courses, Studietijd, Inbox en Profiel
    ========================================================================== */
 
-/* Kolom met kop + kaarten; scrolt zelf als het scherm te laag is */
+/* Kolom met kop + kaarten; scrolt zelf als het scherm te laag is.
+   Met .page--body-scroll scrolt de body i.p.v. deze kolom (app-shell.css). */
 .page {
   display: flex;
   flex: 1;

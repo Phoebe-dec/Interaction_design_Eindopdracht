@@ -7,7 +7,7 @@
   padding: var(--space-250);
   background-color: var(--color-overlay-scrim);
   backdrop-filter: blur(var(--overlay-blur));
-  animation: side-panel-fade 0.15s ease;
+  animation: side-panel-fade var(--duration-fast) ease;
 }
 
 .side-panel__panel {

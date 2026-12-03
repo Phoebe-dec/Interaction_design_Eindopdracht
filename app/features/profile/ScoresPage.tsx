@@ -18,7 +18,7 @@ export function ScoresPage() {
 
   return (
     <PageShell>
-      <div className="page">
+      <div className="page page--body-scroll">
         <PageHeader
           subtitle={`Profiel · Bachelor ${user.programme}`}
           title="Mijn contract & voorlopige scores"

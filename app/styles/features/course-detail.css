@@ -170,3 +170,12 @@
   justify-content: space-between;
   gap: var(--space-150);
 }
+
+/* Inhoud onder de tabbladen: één blok, zodat het als geheel opzij kan
+   schuiven bij een wissel van tabblad (layout/page-transition.css) */
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-width: 0;
+}

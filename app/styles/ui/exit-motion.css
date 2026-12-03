@@ -1,0 +1,54 @@
+/* ==========================================================================
+   EXIT MOTION — iets wordt weggeklikt (lib/exitAnimation.ts)
+   playExit(element, 'exit-…', done) zet één van deze classes op het element
+   en wacht tot de animatie klaar is; pas dan verdwijnt het echt.
+   Snelheden en curves komen uit tokens.css (--duration-*, --ease-*).
+   ========================================================================== */
+
+/* Tijdens het weggaan kan je er niet meer op klikken */
+:is(.exit-down, .exit-up, .exit-up-collapse) {
+  pointer-events: none;
+}
+
+/* Zakt terug naar beneden (melding onderaan, bv. "Nu bezig") */
+.exit-down {
+  --exit-lift: var(--motion-lift);
+  animation: exit-lift var(--duration-exit) var(--ease-in) forwards;
+}
+
+/* Gaat terug naar boven (melding bovenaan, bv. de roostermelding) */
+.exit-up {
+  --exit-lift: calc(var(--motion-lift) * -1);
+  animation: exit-lift var(--duration-exit) var(--ease-in) forwards;
+}
+
+/* Lijst-item: schuift omhoog weg, daarna klapt de plek dicht zodat de
+   items eronder vloeiend opschuiven. --exit-gap = de gap van de lijst
+   (op de lijst zelf zetten), anders blijft er een gat van die gap staan. */
+.exit-up-collapse {
+  --exit-lift: calc(var(--motion-lift) * -1);
+  overflow: hidden;
+  animation:
+    exit-lift var(--duration-exit) var(--ease-in) forwards,
+    exit-collapse var(--duration-exit) var(--ease-out) var(--duration-exit) forwards;
+}
+
+@keyframes exit-lift {
+  to {
+    opacity: 0;
+    transform: translateY(var(--exit-lift)) scale(0.98);
+  }
+}
+
+@keyframes exit-collapse {
+  from {
+    height: var(--exit-height);
+  }
+
+  to {
+    height: 0;
+    margin-bottom: calc(var(--exit-gap, 0px) * -1);
+    padding-block: 0;
+    border-width: 0;
+  }
+}

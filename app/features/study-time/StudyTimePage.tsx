@@ -33,7 +33,7 @@ export function StudyTimePage() {
 
   return (
     <PageShell>
-      <div className="page">
+      <div className="page page--body-scroll">
         <PageHeader
           subtitle="Hoeveel heb je gestudeerd ten opzichte van je planning?"
           title="Studietijd"

@@ -19,6 +19,7 @@
   overflow-y: auto;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
+  --exit-gap: var(--space-150); /* = gap: wegklikken sluit zonder gat (ui/exit-motion.css) */
 }
 
 .deadlines-panel__list > * {
@@ -126,6 +127,39 @@
   padding-right: var(--space-250);
 }
 
-.deadline-item--selected {
-  box-shadow: 0 0 0 2px var(--color-primary);
+/* ---------- Hover en selectie ----------
+   Geen extra rand rond de kaart (de algemene hover van .clickable-card):
+   bij een kaart die al een rand heeft gaf dat een dubbele, dikke rand.
+   De kaart kleurt haar eigen rand en krijgt een zachte schaduw. */
+.deadline-item {
+  --deadline-hover-border: var(--color-border);
+  --deadline-selected: var(--color-primary);
+  transition:
+    box-shadow var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+/* Te late en dringende opdrachten: rand in de deadlinekleur (rood), bij
+   hover én als ze geselecteerd zijn. Groen is voor de andere opdrachten. */
+.deadline-item--late,
+.deadline-item--urgent {
+  --deadline-hover-border: var(--color-deadline-text);
+  --deadline-selected: var(--color-deadline-text);
+}
+
+.deadline-item.clickable-card:hover {
+  border-color: var(--deadline-hover-border);
+  box-shadow: var(--shadow-small);
+}
+
+/* Geselecteerd (vakpagina → detail rechts): harde rand (eigen rand + 1px
+   erbuiten), ook tijdens hover in dezelfde kleur. */
+.deadline-item--selected,
+.deadline-item--selected.clickable-card:hover {
+  border-color: var(--deadline-selected);
+  box-shadow: 0 0 0 1px var(--deadline-selected);
+}
+
+.deadline-item--selected.clickable-card:hover {
+  box-shadow: var(--shadow-small), 0 0 0 1px var(--deadline-selected);
 }

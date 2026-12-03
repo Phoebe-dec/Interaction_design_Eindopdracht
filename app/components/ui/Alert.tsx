@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { X, type LucideIcon } from 'lucide-react'
+import { playExit } from '~/lib/exitAnimation'
 import { Icon } from './Icon'
 import { IconButton } from './IconButton'
 
@@ -14,10 +15,16 @@ type AlertProps = {
   onClose: () => void
 }
 
-/** Melding rechtsboven als er iets nieuws binnenkomt. Figma: "Alert/Melding". */
+/**
+ * Melding rechtsboven als er iets nieuws binnenkomt. Figma: "Alert/Melding".
+ * Sluiten: de melding gaat eerst terug omhoog weg (het omgekeerde van hoe
+ * ze binnenkomt), daarna pas onClose.
+ */
 export function Alert({ icon, eyebrow, time, title, text, action, onClose }: AlertProps) {
+  const ref = useRef<HTMLDivElement>(null)
+
   return (
-    <div className="alert" role="alert">
+    <div ref={ref} className="alert" role="alert">
       <span className="alert__icon">
         <Icon icon={icon} size="lg" />
       </span>
@@ -30,7 +37,7 @@ export function Alert({ icon, eyebrow, time, title, text, action, onClose }: Ale
         {text && <p className="alert__body">{text}</p>}
         {action}
       </div>
-      <IconButton icon={X} label="Melding sluiten" onClick={onClose} />
+      <IconButton icon={X} label="Melding sluiten" onClick={() => playExit(ref.current, 'exit-up', onClose)} />
     </div>
   )
 }

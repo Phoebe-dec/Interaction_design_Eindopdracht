@@ -44,6 +44,7 @@
 @import "./ui/list-row.css";
 @import "./ui/file-input.css";
 @import "./ui/data-table.css";
+@import "./ui/exit-motion.css";
 
 /* 4. Layout (app/components/layout) */
 @import "./layout/app-shell.css";

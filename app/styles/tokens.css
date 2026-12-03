@@ -253,6 +253,17 @@
   --shadow-popover: 0 12px 32px 0 rgb(28 33 38 / 0.14);
   --shadow-drag: 0 12px 24px 0 rgb(28 33 38 / 0.2);
 
+  /* ---------- Beweging (transities en animaties) ----------
+     Eén set snelheden en curves voor de hele app, zodat alles even
+     snel en op dezelfde manier beweegt. */
+  --duration-fast: 0.15s; /* hover, kleur */
+  --duration-exit: 0.22s; /* iets verdwijnt (snel weg) */
+  --duration-enter: 0.4s; /* iets verschijnt (rustig binnen) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* zachte ease-out: binnenkomen */
+  --ease-in: ease-in; /* versnellen: weggaan */
+  --motion-shift: 28px; /* hoe ver inhoud opzij schuift bij een wissel */
+  --motion-lift: 16px; /* hoe ver een melding/kaart omhoog of omlaag gaat */
+
   /* ---------- Lagen (z-index) ---------- */
   --z-calendar-toast: 10;
   --z-popover: 40;

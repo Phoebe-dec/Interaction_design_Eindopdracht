@@ -4,6 +4,7 @@ import { Icon } from '~/components/ui/Icon'
 import { IconButton } from '~/components/ui/IconButton'
 import { TextLink } from '~/components/ui/TextLink'
 import { cx } from '~/lib/cx'
+import { playExit } from '~/lib/exitAnimation'
 import { dayOfMonth, dayShort, formatDayMonth } from '~/lib/date'
 import type { Deadline, DeadlineStatus } from '~/data/types'
 
@@ -94,7 +95,11 @@ export function DeadlineItem({
           icon={X}
           size="sm"
           label={`${deadline.title} weghalen`}
-          onClick={onDismiss}
+          onClick={(event) => {
+            // Kaart schuift eerst omhoog weg, daarna pas echt weghalen
+            const card = event.currentTarget.closest('li')
+            playExit(card, 'exit-up-collapse', onDismiss)
+          }}
           className="deadline-item__dismiss"
         />
       )}

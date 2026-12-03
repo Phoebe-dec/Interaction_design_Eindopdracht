@@ -9,7 +9,7 @@
 
 :root {
   --icon-motion-duration: 0.28s;
-  --icon-motion-ease: cubic-bezier(0.22, 1, 0.36, 1); /* zachte ease-out */
+  --icon-motion-ease: var(--ease-out); /* zachte ease-out */
   --icon-draw-ease: cubic-bezier(0.45, 0, 0.25, 1); /* rustig in én uit: lijntjes tekenen */
 }
 

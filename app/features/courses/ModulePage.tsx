@@ -68,7 +68,7 @@ export function ModulePage({ detail, module }: ModulePageProps) {
 
   return (
     <PageShell>
-      <div className="page">
+      <div className="page page--body-scroll">
         <PageHeader
           back={{
             to: `/courses/${detail.slug}?tab=modules`,

@@ -13,7 +13,7 @@
   border-radius: var(--radius-md);
   font: var(--type-tekst-14-medium);
   text-align: left;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--duration-fast) ease;
 }
 
 .menu-item:hover {

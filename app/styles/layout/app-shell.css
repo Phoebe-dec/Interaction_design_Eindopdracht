@@ -25,3 +25,27 @@
 .app-shell--no-aside {
   grid-template-columns: var(--layout-nav-width) minmax(0, 1fr);
 }
+
+/* ---------- Pagina's die met de body meescrollen ----------
+   Studietijd, vak (+ module), profiel en scores: één scrollbalk op de body
+   (rechts van het venster) i.p.v. een scrollbalk in de hoofdkolom.
+   Het dashboard blijft een vast scherm: daar scrolt elk paneel zelf.
+   Enkel op desktop: op mobiel scrolt de body al (layout/mobile.css). */
+@media (min-width: 60em) {
+  .app-shell:has(.page--body-scroll) {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  /* De zijbalk blijft staan terwijl de pagina scrolt, even hoog als voordien */
+  .app-shell:has(.page--body-scroll) .side-nav {
+    position: sticky;
+    top: var(--space-200);
+    align-self: start;
+    height: calc(100vh - 2 * var(--space-200));
+  }
+
+  .page--body-scroll {
+    overflow-y: visible;
+  }
+}

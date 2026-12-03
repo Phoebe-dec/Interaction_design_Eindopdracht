@@ -55,8 +55,8 @@
   y: var(--bar-y);
   height: var(--bar-h);
   transition:
-    y 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    y 0.5s var(--ease-out),
+    height 0.5s var(--ease-out);
 }
 
 /* Bij het verschijnen groeien de staven vanaf de onderkant */

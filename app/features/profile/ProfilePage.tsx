@@ -33,7 +33,7 @@ export function ProfilePage() {
 
   return (
     <PageShell>
-      <div className="page">
+      <div className="page page--body-scroll">
         <ProfileHero
           name={user.firstName}
           tagline={user.tagline}

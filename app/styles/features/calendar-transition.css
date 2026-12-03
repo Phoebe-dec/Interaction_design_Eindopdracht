@@ -3,45 +3,13 @@
    vorige/volgende en Vandaag (lib/calendarTransition.ts).
    <html data-calendar-transition="…"> staat enkel aan tijdens zo'n overgang,
    dus paginawissels gebruiken nog altijd page-transition.css.
+   Wat elke overgang binnen een pagina deelt (rest van de pagina blijft
+   staan, meldingen in een eigen laag, opzij schuiven) staat in
+   layout/page-transition.css.
    ========================================================================== */
 
 [data-calendar-transition] :is(.time-grid, .month-grid) {
   view-transition-name: calendar-grid;
-}
-
-/* De rest van de pagina blijft gewoon staan (geen crossfade), zodat het
-   schuivende pilletje van Dag/Week/Maand live te zien is. */
-html[data-calendar-transition]::view-transition-old(root) {
-  display: none;
-}
-
-html[data-calendar-transition]::view-transition-new(root) {
-  animation: none;
-}
-
-/* Meldingen ("Nu bezig", snackbar, roostermelding) krijgen tijdens de
-   overgang een eigen laag. Anders zitten ze in de achtergrond-afbeelding
-   (root) en tekent de browser het raster erbovenop: de melding verdween dan
-   even achter de studieblokken. Lagen volgen de volgorde waarin de pagina
-   getekend wordt, dus de meldingen (hogere z-index) liggen boven het raster. */
-[data-calendar-transition] .calendar-notifications {
-  view-transition-name: calendar-notifications;
-}
-
-[data-calendar-transition] .alert {
-  view-transition-name: calendar-alert;
-}
-
-::view-transition-group(calendar-notifications),
-::view-transition-group(calendar-alert),
-::view-transition-new(calendar-notifications),
-::view-transition-new(calendar-alert) {
-  animation: none;
-}
-
-::view-transition-old(calendar-notifications),
-::view-transition-old(calendar-alert) {
-  display: none;
 }
 
 /* Het raster verspringt niet van grootte: oud en nieuw op hun eigen maat */
@@ -60,28 +28,29 @@ html:is([data-calendar-transition='view'], [data-calendar-transition='today'])::
 }
 
 html:is([data-calendar-transition='view'], [data-calendar-transition='today'])::view-transition-new(calendar-grid) {
-  animation: calendar-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: calendar-in var(--duration-enter) var(--ease-out) 0.05s both;
 }
 
-/* ---------- Volgende / vorige: raster schuift opzij ---------- */
+/* ---------- Volgende / vorige: raster schuift opzij ----------
+   view-slide-out / view-slide-in: gedeeld met de tabbladen (page-transition.css) */
 html[data-calendar-transition='next']::view-transition-old(calendar-grid) {
-  animation: calendar-slide-out 0.22s ease-in both;
-  --calendar-shift: -28px;
+  animation: view-slide-out var(--duration-exit) var(--ease-in) both;
+  --view-shift: calc(var(--motion-shift) * -1);
 }
 
 html[data-calendar-transition='next']::view-transition-new(calendar-grid) {
-  animation: calendar-slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-  --calendar-shift: 28px;
+  animation: view-slide-in var(--duration-enter) var(--ease-out) 0.06s both;
+  --view-shift: var(--motion-shift);
 }
 
 html[data-calendar-transition='previous']::view-transition-old(calendar-grid) {
-  animation: calendar-slide-out 0.22s ease-in both;
-  --calendar-shift: 28px;
+  animation: view-slide-out var(--duration-exit) var(--ease-in) both;
+  --view-shift: var(--motion-shift);
 }
 
 html[data-calendar-transition='previous']::view-transition-new(calendar-grid) {
-  animation: calendar-slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-  --calendar-shift: -28px;
+  animation: view-slide-in var(--duration-enter) var(--ease-out) 0.06s both;
+  --view-shift: calc(var(--motion-shift) * -1);
 }
 
 @keyframes calendar-out {
@@ -98,24 +67,10 @@ html[data-calendar-transition='previous']::view-transition-new(calendar-grid) {
   }
 }
 
-@keyframes calendar-slide-out {
-  to {
-    opacity: 0;
-    transform: translateX(var(--calendar-shift));
-  }
-}
-
-@keyframes calendar-slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(var(--calendar-shift));
-  }
-}
-
 /* Periode-tekst ("16 – 22 nov 2026") komt zacht in beeld bij elke wissel */
 .calendar-toolbar__range-text {
   display: inline-block;
-  animation: calendar-range-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: calendar-range-in 0.35s var(--ease-out) both;
 }
 
 @keyframes calendar-range-in {

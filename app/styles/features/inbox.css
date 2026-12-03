@@ -28,7 +28,7 @@
   padding: var(--space-200) var(--space-150);
   border-radius: var(--radius-l);
   text-align: left;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .inbox-item:hover {

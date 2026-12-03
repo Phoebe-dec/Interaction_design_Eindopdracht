@@ -76,7 +76,7 @@ ol {
 .clickable-card {
   position: relative;
   cursor: pointer;
-  transition: box-shadow 0.15s ease;
+  transition: box-shadow var(--duration-fast) ease;
 }
 
 .clickable-card:hover {
