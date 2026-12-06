@@ -47,9 +47,11 @@
   transform-origin: 75% 25%;
 }
 
-/* Vliegtuigje: volgt het pad via offset-path (gezet in JS) */
+/* Vliegtuigje: volgt het pad via offset-path (gezet in JS).
+   Onzichtbaar tot de vlucht begint (na het opvouwen); de animatie maakt het zichtbaar. */
 .paper-flight__plane {
   position: absolute;
+  opacity: 0;
   top: 0;
   left: 0;
   width: 44px;

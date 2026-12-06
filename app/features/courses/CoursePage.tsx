@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ClipboardList, FileText, FolderOpen, Layers, LayoutGrid, Link2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
@@ -68,13 +68,14 @@ export function CoursePage({ detail }: { detail: CourseDetail }) {
   const selected = [...open, ...submitted].find((d) => d.id === selectedId) ?? open[0] ?? submitted[0]
   const dueTomorrow = open.filter((d) => deadlineStatus(d, now) === 'urgent').length
 
+  /** De kaarten van de opdrachten per id (om te scrollen en voor het vliegtuigje) */
+  const cardRefs = useRef(new Map<string, HTMLLIElement>())
+
   // Vanuit een deadline geopend: de gekozen opdracht in beeld scrollen
   const linkedId = params.get('opdracht')
   useEffect(() => {
     if (!linkedId) return
-    document
-      .querySelector(`[data-deadline-id="${CSS.escape(linkedId)}"]`)
-      ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    cardRefs.current.get(linkedId)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [linkedId])
 
   /** Ander tabblad: de inhoud schuift zacht opzij (styles/layout/page-transition.css) */
@@ -95,6 +96,12 @@ export function CoursePage({ detail }: { detail: CourseDetail }) {
   const deadlineItem = (deadline: Deadline, withSelection: boolean) => (
     <DeadlineItem
       key={deadline.id}
+      ref={(card) => {
+        if (card) cardRefs.current.set(deadline.id, card)
+        return () => {
+          cardRefs.current.delete(deadline.id)
+        }
+      }}
       deadline={deadline}
       status={deadlineStatus(deadline, now)}
       countdown={deadlineCountdown(deadline, now)}
@@ -255,7 +262,7 @@ export function CoursePage({ detail }: { detail: CourseDetail }) {
           onClose={() => setSubmitting(null)}
           onSubmit={(file, link) => {
             const { id } = submitting
-            const card = document.querySelector<HTMLElement>(`[data-deadline-id="${CSS.escape(id)}"]`)
+            const card = cardRefs.current.get(id) ?? null
             setSubmitting(null)
             setSendingId(id)
             // De kaart vouwt zich op tot een vliegtuigje; daarna wordt ze echt ingediend

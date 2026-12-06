@@ -6,6 +6,7 @@ import { TextLink } from '~/components/ui/TextLink'
 import { cx } from '~/lib/cx'
 import { playExit } from '~/lib/exitAnimation'
 import { dayOfMonth, dayShort, formatDayMonth } from '~/lib/date'
+import type { Ref } from 'react'
 import type { Deadline, DeadlineStatus } from '~/data/types'
 
 type DeadlineItemProps = {
@@ -25,6 +26,8 @@ type DeadlineItemProps = {
   selected?: boolean
   /** Wordt net ingediend: de kaart is even onzichtbaar (papieren vliegtuigje) */
   sending?: boolean
+  /** De kaart zelf (<li>), bv. om ernaar te scrollen of ze te animeren */
+  ref?: Ref<HTMLLIElement>
 }
 
 /**
@@ -41,6 +44,7 @@ export function DeadlineItem({
   detailed = false,
   selected = false,
   sending = false,
+  ref,
 }: DeadlineItemProps) {
   const isSubmitted = status === 'submitted'
   const meta = (
@@ -53,7 +57,7 @@ export function DeadlineItem({
 
   return (
     <li
-      data-deadline-id={deadline.id}
+      ref={ref}
       className={cx(
         'deadline-item',
         'clickable-card',
