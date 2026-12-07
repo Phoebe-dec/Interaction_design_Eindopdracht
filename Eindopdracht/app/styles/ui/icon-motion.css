@@ -1,0 +1,256 @@
+/* ==========================================================================
+   ICON MOTION — hele subtiele micro-animaties op iconen.
+   Iconen krijgen via <Icon> een data-icon="NaamVanIcoon".
+   Een icoon beweegt enkel als de knop/link waar het RECHTSTREEKS in staat
+   gehoverd of gefocust wordt (`> .icon`). Iconen die in een grotere kaart,
+   een rondje (IconCircle) of een melding staan, blijven dus stil.
+   Alles staat uit bij prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+  --icon-motion-duration: 0.28s;
+  --icon-motion-ease: var(--ease-out); /* zachte ease-out */
+  --icon-draw-ease: cubic-bezier(0.45, 0, 0.25, 1); /* rustig in én uit: lijntjes tekenen */
+}
+
+.icon {
+  transition: transform var(--icon-motion-duration) var(--icon-motion-ease);
+  transform-origin: center;
+}
+
+:is(a, button):is(:hover, :focus-visible) {
+  /* Pijlen naar rechts schuiven een paar pixels op */
+  & > .icon:is([data-icon='ArrowRight'], [data-icon='ChevronRight']) {
+    transform: translateX(2px);
+  }
+
+  /* Pijlen naar links schuiven terug */
+  & > .icon:is([data-icon='ArrowLeft'], [data-icon='ChevronLeft']) {
+    transform: translateX(-2px);
+  }
+
+  /* Plus draait een kwartslag */
+  & > .icon[data-icon='Plus'] {
+    transform: rotate(90deg);
+  }
+
+  /* Uploaden / downloaden: pijl beweegt mee */
+  & > .icon[data-icon='Upload'] {
+    transform: translateY(-2px);
+  }
+
+  & > .icon[data-icon='Download'] {
+    transform: translateY(2px);
+  }
+
+  /* Potlood kantelt alsof het gaat schrijven */
+  & > .icon[data-icon='Pencil'] {
+    transform: rotate(-12deg);
+  }
+
+  /* Opnieuw: draait een stukje terug */
+  & > .icon[data-icon='RotateCcw'] {
+    transform: rotate(-60deg);
+  }
+
+  /* Prullenbak en vinkje: lichte "pop" */
+  & > .icon:is([data-icon='Trash2'], [data-icon='Check']) {
+    transform: scale(1.12);
+  }
+
+  /* Minus: kleine knik in breedte */
+  & > .icon[data-icon='Minus'] {
+    transform: scaleX(0.8);
+  }
+}
+
+/* Upload-zone: de hele zone is het doel, dus daar mag het pijltje mee */
+.file-input:hover > .icon[data-icon='Upload'] {
+  transform: translateY(-2px);
+}
+
+/* Kruisje draait ALLEEN bij het sluiten van een melding (ook de
+   "Nu bezig"-toast) of het wegklikken van een deadline, en enkel als je
+   over het kruisje zelf hovert. */
+:is([aria-label='Melding sluiten'], .toast .icon-button, .deadline-item__dismiss):is(:hover, :focus-visible)
+  > .icon[data-icon='X'] {
+  transform: rotate(90deg) scale(0.92);
+}
+
+/* ---------- Modulepagina ---------- */
+
+/* Theorie: de rechterpagina slaat om naar links, en draait terug als je
+   wegbeweegt (transition, dus ook terug is het vloeiend). */
+.icon[data-icon='BookOpenPage'] path:nth-of-type(2) {
+  fill: var(--icon-page-fill, var(--color-surface-lowest));
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.icon-circle--primary {
+  --icon-page-fill: var(--color-primary-subtle);
+}
+
+.icon-circle--neutral {
+  --icon-page-fill: var(--color-surface);
+}
+
+.module-section .icon-circle:hover .icon[data-icon='BookOpenPage'] path:nth-of-type(2) {
+  transform: scaleX(-1);
+}
+
+/* Labo: dikke cartoonbellen borrelen uit de kolf zolang je over het icoon
+   hovert. Ze wiebelen naar de hals toe, worden groot en spatten uit elkaar. */
+.icon[data-icon='FlaskBubbles'] {
+  overflow: visible; /* bellen mogen boven het icoon uit zweven */
+}
+
+.icon[data-icon='FlaskBubbles'] circle {
+  fill: var(--icon-page-fill, var(--color-surface-lowest));
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke; /* lijn blijft dik als de bel groeit */
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Elke bel drijft naar het midden van de hals (x = 12) */
+.icon[data-icon='FlaskBubbles'] circle:nth-of-type(1) { --bubble-dx: 2.4px; }
+.icon[data-icon='FlaskBubbles'] circle:nth-of-type(2) { --bubble-dx: -2.3px; }
+.icon[data-icon='FlaskBubbles'] circle:nth-of-type(3) { --bubble-dx: 0px; }
+
+.module-section .icon-circle:hover .icon[data-icon='FlaskBubbles'] circle {
+  animation: icon-bubble 1.6s cubic-bezier(0.35, 0, 0.55, 1) infinite;
+}
+
+.module-section .icon-circle:hover .icon[data-icon='FlaskBubbles'] circle:nth-of-type(2) {
+  animation-delay: 0.55s;
+}
+
+.module-section .icon-circle:hover .icon[data-icon='FlaskBubbles'] circle:nth-of-type(3) {
+  animation-delay: 1.1s;
+}
+
+/* ---------- Zijbalk ---------- */
+
+/* Logo: afstudeerhoedje tikt even aan */
+.side-nav__logo:is(:hover, :focus-visible) > .icon {
+  transform: rotate(-8deg);
+}
+
+/* Studietijd: de staafjes groeien van onder naar boven.
+   De paden starten onderaan, dus een stroke-dash "tekent" ze naar boven. */
+.nav-item:is(:hover, :focus-visible) .icon[data-icon='ChartNoAxesColumn'] path {
+  stroke-dasharray: 24 24;
+  animation: icon-draw-bar 0.7s var(--icon-draw-ease) both;
+}
+
+.nav-item:is(:hover, :focus-visible) .icon[data-icon='ChartNoAxesColumn'] path:nth-of-type(2) {
+  animation-delay: 0.09s;
+}
+
+.nav-item:is(:hover, :focus-visible) .icon[data-icon='ChartNoAxesColumn'] path:nth-of-type(3) {
+  animation-delay: 0.18s;
+}
+
+/* Courses (zijbalk én vakkaart): de tekstlijntjes in het boekje schrijven zich van links naar
+   rechts (pad 5–7; pad 1–4 zijn de ringetjes van de rug). */
+:is(.nav-item:is(:hover, :focus-visible), .course-card:hover) .icon[data-icon='NotebookText'] path:nth-of-type(n + 5) {
+  stroke-dasharray: 8 8;
+  animation: icon-draw-line 0.55s var(--icon-draw-ease) both;
+}
+
+:is(.nav-item:is(:hover, :focus-visible), .course-card:hover) .icon[data-icon='NotebookText'] path:nth-of-type(6) {
+  animation-delay: 0.08s;
+}
+
+:is(.nav-item:is(:hover, :focus-visible), .course-card:hover) .icon[data-icon='NotebookText'] path:nth-of-type(7) {
+  animation-delay: 0.16s;
+}
+
+/* Inbox: de bel wiebelt kort */
+.nav-item:is(:hover, :focus-visible) .icon[data-icon='Bell'] {
+  transform-origin: 50% 10%;
+  animation: icon-bell-ring 0.7s var(--icon-motion-ease);
+}
+
+/* ---------- Vanzelf ---------- */
+
+/* Een nieuwe melding (Alert) laat de bel één keer zacht rinkelen */
+.alert__icon .icon[data-icon='Bell'] {
+  transform-origin: 50% 10%;
+  animation: icon-bell-ring 0.8s var(--icon-motion-ease) 0.25s both;
+}
+
+/* Vinkje in een aangevinkte checkbox of snackbar verschijnt met een pop */
+.checkbox__box .icon[data-icon='Check'],
+.snackbar > .icon[data-icon='Check'] {
+  animation: icon-pop-in 0.32s var(--icon-motion-ease) both;
+}
+
+@keyframes icon-draw-bar {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes icon-draw-line {
+  from { stroke-dashoffset: 9; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes icon-bubble {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(0, -1px) scale(1);
+  }
+  40% {
+    transform: translate(var(--bubble-dx), -9px) scale(1.5, 1.35); /* wiebel */
+  }
+  65% {
+    transform: translate(calc(var(--bubble-dx) - 1.5px), -16px) scale(2.1, 2.3);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(calc(var(--bubble-dx) + 1px), -22px) scale(2.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--bubble-dx) + 1px), -24px) scale(3.6); /* plop */
+  }
+}
+
+@keyframes icon-bell-ring {
+  0%,
+  100% { transform: rotate(0); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-9deg); }
+  60% { transform: rotate(5deg); }
+  80% { transform: rotate(-2deg); }
+}
+
+@keyframes icon-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .icon path,
+  .icon circle {
+    transition: none;
+    animation: none !important;
+    transform: none !important;
+  }
+}

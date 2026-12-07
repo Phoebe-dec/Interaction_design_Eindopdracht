@@ -1,0 +1,77 @@
+/* ==========================================================================
+   PANELEN & POPOVERS — LessonDetailPanel, StudyBlockFormPanel,
+   StudyBlockPopover, DeadlinePopover, meldingen-laag
+   ========================================================================== */
+
+/* ---------- Les-detail ---------- */
+.lesson-detail__title {
+  font: var(--type-kop-24-bold-lh30);
+  color: var(--color-text);
+}
+
+/* ---------- Kop in popovers ---------- */
+.popover-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+}
+
+.popover-head__title {
+  font: var(--type-titel-16-semibold);
+  color: var(--color-text);
+}
+
+.popover-head__title--large {
+  font: var(--type-titel-18-semibold);
+}
+
+.popover-head__meta {
+  font: var(--type-klein-12-regular);
+  color: var(--color-text-subtle);
+}
+
+.popover-tip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  padding: var(--space-100);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- Meldingen onderaan de kalender ---------- */
+.calendar-notifications {
+  position: absolute;
+  bottom: 97px;
+  left: 50%;
+  z-index: var(--z-calendar-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-100);
+  width: min(560px, calc(100% - 2 * var(--space-300)));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.calendar-notifications > * {
+  pointer-events: auto;
+}
+
+/* Cursor tijdens het verslepen */
+body.is-dragging,
+body.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* Snackbar onderaan op de pagina's zonder kalender (PageShell) */
+.page-notifications {
+  position: fixed;
+  bottom: var(--layout-gap);
+  left: 50%;
+  z-index: var(--z-calendar-toast);
+  transform: translateX(-50%);
+}

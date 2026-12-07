@@ -1,0 +1,11 @@
+.icon {
+  flex-shrink: 0;
+  width: var(--icon-size, var(--icon-lg));
+  height: var(--icon-size, var(--icon-lg));
+}
+
+.icon--xs { --icon-size: var(--icon-xs); }
+.icon--sm { --icon-size: var(--icon-sm); }
+.icon--md { --icon-size: var(--icon-md); }
+.icon--lg { --icon-size: var(--icon-lg); }
+.icon--xl { --icon-size: var(--icon-xl); }

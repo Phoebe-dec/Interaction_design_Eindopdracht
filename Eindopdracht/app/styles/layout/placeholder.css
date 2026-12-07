@@ -1,0 +1,24 @@
+/* Tijdelijke pagina voor Courses, Inbox, … (routes/placeholder.tsx) */
+.placeholder-page {
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-200);
+}
+
+.placeholder-page__eyebrow {
+  font: var(--type-label-12-bold);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+}
+
+.placeholder-page__title {
+  font: var(--type-kop-32-bold);
+  color: var(--color-text);
+}
+
+.placeholder-page__text {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}

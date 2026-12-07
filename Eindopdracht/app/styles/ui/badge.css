@@ -1,0 +1,37 @@
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  font: var(--type-label-12-bold);
+  white-space: nowrap;
+}
+
+.badge--highlight {
+  padding: var(--space-025) var(--space-100);
+  background-color: var(--color-highlight);
+  color: var(--color-gray-100);
+  letter-spacing: var(--letter-spacing-label);
+}
+
+.badge--counter {
+  /* grid + place-items: het getal staat zowel horizontaal als verticaal
+     in het midden. rem: groeit mee met de lettergrootte van de gebruiker. */
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.125rem; /* 18px */
+  height: 1.125rem;
+  padding: 0 var(--space-050);
+  border: 2px solid var(--color-surface-lowest);
+  background-color: var(--color-deadline-text);
+  color: var(--color-text-inverse);
+  /* Uitzondering op het minimum van 12px: een los cijfer in een cirkeltje
+     van 18px. Op 12px vulde het de cirkel en viel het verschil tussen boven-
+     en onderruimte van Sama Latin op. */
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1;
+  /* Knipt de lege ruimte boven en onder het cijfer weg (tot de hoogte van
+     het cijfer), zodat het optisch in het midden staat, ongeacht het lettertype. */
+  text-box: trim-both cap alphabetic;
+}

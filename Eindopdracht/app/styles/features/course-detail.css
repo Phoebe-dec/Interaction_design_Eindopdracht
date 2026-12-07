@@ -1,0 +1,181 @@
+/* ==========================================================================
+   VAKPAGINA — CoursePage, LessonRow, TeacherCard, AssignmentDetail (Figma 16, 16b)
+   ========================================================================== */
+
+.course-page__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+}
+
+/* Rechterkolom: 340px zoals in Figma */
+.page__row > .course-page__side {
+  display: flex;
+  flex: 0 0 340px;
+  flex-direction: column;
+  gap: var(--layout-gap);
+}
+
+.course-page__text {
+  font: var(--type-tekst-14-regular-lh22);
+  color: var(--color-text-muted);
+}
+
+/* Leerdoelen met een groen bolletje */
+.course-page__goals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.course-page__goals li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text);
+}
+
+.course-page__goals li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+}
+
+.course-page__deadlines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+}
+
+/* "NOG TE DOEN", "INGEDIEND" */
+.course-page__section {
+  font: var(--type-label-12-bold);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+}
+
+.course-page__empty {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- TeacherCard ---------- */
+.teacher-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+}
+
+.teacher-card__initials {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  font: var(--type-tekst-14-bold);
+  color: var(--color-text);
+}
+
+.teacher-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.teacher-card__name {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}
+
+.teacher-card__hours {
+  font: var(--type-klein-12-regular);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- AssignmentDetail ---------- */
+.assignment-detail__title {
+  font: var(--type-titel-18-semibold);
+  color: var(--color-text);
+}
+
+.assignment-detail__text {
+  font: var(--type-tekst-14-regular-lh22);
+  color: var(--color-text-muted);
+}
+
+.assignment-detail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+/* ---------- ModulePage, ModuleSection ---------- */
+.module-section__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+}
+
+.module-section__title {
+  font: var(--type-kop-20-bold);
+  color: var(--color-text);
+}
+
+.module-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+/* Genummerde stappen van het labo */
+.module-section__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  padding-left: var(--space-250);
+  list-style: decimal;
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text);
+}
+
+.module-section__steps li::marker {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-text);
+}
+
+.module-section__result {
+  padding: var(--space-150);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-muted);
+}
+
+.module-section__result strong {
+  color: var(--color-text);
+}
+
+.module-page__pager {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  gap: var(--space-150);
+}
+
+/* Inhoud onder de tabbladen: één blok, zodat het als geheel opzij kan
+   schuiven bij een wissel van tabblad (layout/page-transition.css) */
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-width: 0;
+}

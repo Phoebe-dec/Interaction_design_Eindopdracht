@@ -1,0 +1,51 @@
+/* ==========================================================================
+   COURSES — CoursesPage, CourseCard (Figma 15)
+   ========================================================================== */
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--layout-gap);
+}
+
+.course-card {
+  gap: var(--space-150);
+  border: 2px solid transparent;
+}
+
+.course-card--now {
+  border-color: var(--color-primary);
+}
+
+.course-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.course-card__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+}
+
+.course-card__title {
+  font: var(--type-titel-18-semibold);
+  color: var(--color-text);
+}
+
+.course-card__meta {
+  font: var(--type-klein-12-regular);
+  color: var(--color-text-subtle);
+}
+
+.course-card__divider {
+  height: 1px;
+  border: none;
+  background-color: var(--color-border-low);
+}
+
+.course-card__link {
+  align-self: flex-start;
+}
+

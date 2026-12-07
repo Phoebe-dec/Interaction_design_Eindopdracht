@@ -1,0 +1,28 @@
+.icon-circle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-circle--round {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+}
+
+.icon-circle--square {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-l);
+}
+
+.icon-circle--neutral {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.icon-circle--primary {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary-text);
+}

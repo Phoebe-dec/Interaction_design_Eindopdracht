@@ -1,0 +1,102 @@
+.paper-flight {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-alert) + 10);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paper-flight__sheet {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--color-border-low);
+  background-color: var(--color-surface-lowest);
+  will-change: left, top, width, height, transform;
+}
+
+.paper-flight__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.paper-flight__flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-surface), var(--color-surface-low));
+  opacity: 0;
+}
+
+.paper-flight__flap--left {
+  clip-path: polygon(0 0, 50% 0, 0 50%);
+  transform-origin: 25% 25%;
+}
+
+.paper-flight__flap--right {
+  clip-path: polygon(50% 0, 100% 0, 100% 50%);
+  transform-origin: 75% 25%;
+}
+
+.paper-flight__plane {
+  position: absolute;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 30px;
+  overflow: visible;
+  offset-anchor: center;
+  /* STAP 4 — neus draait mee met de boog */
+  offset-rotate: auto;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.16));
+}
+
+.paper-flight__wing {
+  fill: var(--color-surface-lowest);
+  stroke: var(--color-border-high);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.paper-flight__wing--under {
+  fill: var(--color-surface);
+}
+
+.paper-flight__crease {
+  fill: none;
+  stroke: var(--color-border-high);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.paper-flight__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.paper-flight__trail-line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  opacity: 0.55;
+}
+
+.paper-flight__trail-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+/* Echte kaart verborgen terwijl de kopie wegvliegt */
+.deadline-item--sending {
+  visibility: hidden;
+}

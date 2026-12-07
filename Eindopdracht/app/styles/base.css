@@ -1,0 +1,114 @@
+/* ==========================================================================
+   BASE — kleine reset + standaardstijlen voor HTML-elementen
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-surface-page);
+  color: var(--color-text);
+  font: var(--type-tekst-14-medium);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Tekst enkel voor schermlezers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Klikbare kaart ----------
+   Zet .clickable-card op de kaart en .stretched-link op de link of knop die
+   de hele kaart moet bedienen. Andere knoppen in de kaart blijven bovenop. */
+.clickable-card {
+  position: relative;
+  cursor: pointer;
+  transition: box-shadow var(--duration-fast) ease;
+}
+
+.clickable-card:hover {
+  box-shadow: var(--shadow-small), 0 0 0 1px var(--color-border);
+}
+
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+:where(.clickable-card) :where(a, button):not(.stretched-link) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Minder beweging ----------
+   Vangnet voor alle animaties en transitions in de app: wie in zijn
+   besturingssysteem "minder beweging" kiest, krijgt alles meteen te zien.
+   (Componenten met een eigen alternatief regelen dat zelf ook nog.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

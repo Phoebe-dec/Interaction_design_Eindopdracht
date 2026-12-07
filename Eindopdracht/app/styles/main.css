@@ -1,0 +1,72 @@
+/* ==========================================================================
+   MAIN — het enige CSS-bestand dat in root.tsx wordt geladen.
+   Volgorde: tokens → base → ui-componenten → layout → features
+   ========================================================================== */
+
+/* 1. Variabelen */
+@import "./tokens.css";
+
+/* 2. Reset + HTML-elementen */
+@import "./base.css";
+
+/* 3. Kleine herbruikbare componenten (app/components/ui) */
+@import "./ui/icon.css";
+@import "./ui/icon-motion.css";
+@import "./ui/button.css";
+@import "./ui/icon-button.css";
+@import "./ui/badge.css";
+@import "./ui/status-badge.css";
+@import "./ui/avatar.css";
+@import "./ui/panel.css";
+@import "./ui/panel-header.css";
+@import "./ui/text-link.css";
+@import "./ui/segmented-control.css";
+@import "./ui/checkbox.css";
+@import "./ui/date-block.css";
+@import "./ui/legend-item.css";
+@import "./ui/banner.css";
+@import "./ui/info-row.css";
+@import "./ui/menu-item.css";
+@import "./ui/form.css";
+@import "./ui/toast.css";
+@import "./ui/snackbar.css";
+@import "./ui/alert.css";
+@import "./ui/popover.css";
+@import "./ui/side-panel.css";
+@import "./ui/page-header.css";
+@import "./ui/progress-bar.css";
+@import "./ui/stat-card.css";
+@import "./ui/switch.css";
+@import "./ui/stepper.css";
+@import "./ui/tabs.css";
+@import "./ui/icon-circle.css";
+@import "./ui/number-tile.css";
+@import "./ui/list-row.css";
+@import "./ui/file-input.css";
+@import "./ui/data-table.css";
+@import "./ui/exit-motion.css";
+
+/* 4. Layout (app/components/layout) */
+@import "./layout/app-shell.css";
+@import "./layout/side-nav.css";
+@import "./layout/placeholder.css";
+@import "./layout/page-transition.css";
+
+/* 5. Features (app/features) */
+@import "./features/calendar.css";
+@import "./features/month.css";
+@import "./features/calendar-transition.css";
+@import "./features/deadlines.css";
+@import "./features/study-time.css";
+@import "./features/overlays.css";
+@import "./features/pages.css";
+@import "./features/courses.css";
+@import "./features/study-time-page.css";
+@import "./features/inbox.css";
+@import "./features/profile.css";
+@import "./features/course-detail.css";
+@import "./features/scores.css";
+@import "./features/paper-plane.css";
+
+/* 6. Mobiel — als laatste, zodat het alles hierboven kan overschrijven */
+@import "./layout/mobile.css";

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   PAGE TRANSITION — zachte overgang tussen pagina's (View Transitions API).
+   Links en navigate() krijgen `viewTransition`, React Router start dan
+   document.startViewTransition(). Browsers zonder ondersteuning wisselen
+   gewoon meteen van pagina.
+   Onderaan: de gedeelde bouwstenen voor de kleinere overgangen binnen een
+   pagina (kalender, tabbladen op de vakpagina), zie lib/viewTransition.ts.
+   ========================================================================== */
+
+/* De zijbalk doet niet mee met de crossfade: hij blijft live staan, zodat
+   je de indicator naar het nieuwe item ziet schuiven. */
+.side-nav {
+  view-transition-name: side-nav;
+}
+
+::view-transition-group(side-nav),
+::view-transition-new(side-nav) {
+  animation: none;
+}
+
+::view-transition-old(side-nav) {
+  display: none;
+}
+
+/* De rest van de pagina: oude pagina vervaagt snel, nieuwe komt zacht in beeld */
+::view-transition-old(root) {
+  animation: page-fade-out 0.16s ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: page-fade-in 0.32s var(--ease-out) 0.04s both;
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
+
+/* ==========================================================================
+   OVERGANG BINNEN EEN PAGINA
+   <html data-calendar-transition> of <html data-tab-transition> staat enkel
+   aan tijdens zo'n overgang. Dan animeert enkel één stuk van de pagina; de
+   rest blijft gewoon staan (geen crossfade), zodat bv. het schuivende
+   pilletje of de groene lijn onder het tabblad live te zien is.
+   ========================================================================== */
+html:is([data-calendar-transition], [data-tab-transition])::view-transition-old(root) {
+  display: none;
+}
+
+html:is([data-calendar-transition], [data-tab-transition])::view-transition-new(root) {
+  animation: none;
+}
+
+/* Meldingen ("Nu bezig", snackbar, roostermelding) krijgen tijdens de
+   overgang een eigen laag. Anders zitten ze in de achtergrond-afbeelding
+   (root) en tekent de browser de inhoud erbovenop: de melding verdween dan
+   even achter de inhoud. Lagen volgen de volgorde waarin de pagina
+   getekend wordt, dus de meldingen (hogere z-index) liggen bovenop. */
+:is([data-calendar-transition], [data-tab-transition])
+  :is(.calendar-notifications, .page-notifications) {
+  view-transition-name: floating-notifications;
+}
+
+:is([data-calendar-transition], [data-tab-transition]) .alert {
+  view-transition-name: floating-alert;
+}
+
+::view-transition-group(floating-notifications),
+::view-transition-group(floating-alert),
+::view-transition-new(floating-notifications),
+::view-transition-new(floating-alert) {
+  animation: none;
+}
+
+::view-transition-old(floating-notifications),
+::view-transition-old(floating-alert) {
+  display: none;
+}
+
+/* ---------- Tabbladen (vakpagina: Overzicht / Modules / …) ----------
+   De inhoud onder de tabbladen schuift zacht opzij, in de richting van
+   het gekozen tabblad. Zelfde beweging als vorige / volgende in de kalender. */
+[data-tab-transition] .tab-content {
+  view-transition-name: tab-content;
+}
+
+/* Oud en nieuw op hun eigen hoogte, geen verspringende groep */
+::view-transition-group(tab-content) {
+  animation: none;
+}
+
+::view-transition-old(tab-content),
+::view-transition-new(tab-content) {
+  height: auto;
+}
+
+html[data-tab-transition='next']::view-transition-old(tab-content) {
+  --view-shift: calc(var(--motion-shift) * -1);
+}
+
+html[data-tab-transition='next']::view-transition-new(tab-content) {
+  --view-shift: var(--motion-shift);
+}
+
+html[data-tab-transition='previous']::view-transition-old(tab-content) {
+  --view-shift: var(--motion-shift);
+}
+
+html[data-tab-transition='previous']::view-transition-new(tab-content) {
+  --view-shift: calc(var(--motion-shift) * -1);
+}
+
+html[data-tab-transition]::view-transition-old(tab-content) {
+  animation: view-slide-out var(--duration-exit) var(--ease-in) both;
+}
+
+html[data-tab-transition]::view-transition-new(tab-content) {
+  animation: view-slide-in var(--duration-enter) var(--ease-out) 0.06s both;
+}
+
+/* ---------- Gedeelde beweging: opzij schuiven ----------
+   --view-shift: hoe ver en in welke richting (negatief = naar links). */
+@keyframes view-slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--view-shift));
+  }
+}
+
+@keyframes view-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--view-shift));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

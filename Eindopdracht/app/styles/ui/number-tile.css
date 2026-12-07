@@ -1,0 +1,41 @@
+.number-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  min-width: 0;
+}
+
+/* Maten */
+.number-tile--sm {
+  padding: var(--space-200);
+  border-radius: var(--radius-l);
+}
+
+.number-tile--md {
+  padding: var(--space-250);
+  border-radius: var(--radius-lg);
+}
+
+.number-tile--sm .number-tile__value { font: var(--type-kop-28-bold); }
+.number-tile--md .number-tile__value { font: var(--type-kop-24-bold); }
+
+.number-tile--sm .number-tile__label { font: var(--type-klein-12-medium); }
+.number-tile--md .number-tile__label { font: var(--type-tekst-14-medium); }
+
+.number-tile__value {
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.number-tile__label {
+  color: var(--color-text-muted);
+}
+
+/* Kleuren */
+.number-tile--subtle { background-color: var(--color-surface-low); }
+.number-tile--card { background-color: var(--color-surface-lowest); }
+.number-tile--primary { background-color: var(--color-primary-subtle); }
+
+.number-tile--primary .number-tile__value {
+  color: var(--color-primary-text);
+}

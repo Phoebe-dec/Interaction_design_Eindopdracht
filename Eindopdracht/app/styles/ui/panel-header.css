@@ -1,0 +1,27 @@
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-100);
+}
+
+.panel-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.panel-header__title {
+  font: var(--type-titel-18-semibold);
+  color: var(--color-text);
+}
+
+.panel-header--lg .panel-header__title {
+  font: var(--type-kop-20-bold);
+}
+
+.panel-header__subtitle {
+  font: var(--type-tekst-14-regular);
+  color: var(--color-text-subtle);
+}

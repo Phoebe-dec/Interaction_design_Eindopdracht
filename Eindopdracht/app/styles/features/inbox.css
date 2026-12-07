@@ -1,0 +1,139 @@
+/* ==========================================================================
+   INBOX — InboxPage, InboxItem, InboxDetail (Figma 19, 19b)
+   ========================================================================== */
+
+.inbox-list {
+  gap: var(--space-050);
+}
+
+.inbox-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  margin-top: var(--space-050);
+}
+
+.inbox-list__empty {
+  padding: var(--space-300) var(--space-150);
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- InboxItem ---------- */
+.inbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-150);
+  width: 100%;
+  padding: var(--space-200) var(--space-150);
+  border-radius: var(--radius-l);
+  text-align: left;
+  transition: background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.inbox-item:hover {
+  background-color: var(--color-surface-low);
+}
+
+.inbox-item--unread {
+  background-color: var(--color-surface-low);
+}
+
+.inbox-item--unread:hover {
+  background-color: var(--color-surface);
+}
+
+.inbox-item--selected {
+  box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+/* Rode stip voor ongelezen (8px breed, verticaal gecentreerd op het icoon) */
+.inbox-item__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 16px;
+  border-radius: var(--radius-pill);
+}
+
+.inbox-item--unread .inbox-item__dot {
+  background-color: var(--color-deadline-text);
+}
+
+.inbox-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.inbox-item__title {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}
+
+.inbox-item--unread .inbox-item__title {
+  font: var(--type-tekst-14-bold);
+}
+
+.inbox-item__preview {
+  overflow: hidden;
+  font: var(--type-tekst-14-regular);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.inbox-item__time {
+  flex-shrink: 0;
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+/* ---------- InboxDetail (440px naast de lijst) ---------- */
+.page__row > .inbox-detail {
+  flex: 0 0 var(--side-panel-width);
+}
+
+.inbox-detail {
+  gap: var(--space-200);
+}
+
+.inbox-detail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inbox-detail__title {
+  font: var(--type-kop-24-bold-lh30);
+  color: var(--color-text);
+}
+
+.inbox-detail__meta {
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+}
+
+.inbox-detail__divider {
+  height: 1px;
+  border: none;
+  background-color: var(--color-border-low);
+}
+
+.inbox-detail__body {
+  font: var(--type-tekst-14-regular-lh22);
+  color: var(--color-text-muted);
+}
+
+.inbox-detail .info-row__value {
+  color: var(--color-text);
+}
+
+.inbox-detail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}

@@ -1,0 +1,86 @@
+.study-time-panel {
+  flex-shrink: 0;
+  gap: var(--space-200);
+}
+
+.study-time-panel__total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-100);
+  white-space: nowrap;
+}
+
+.study-time-panel__hours {
+  font: var(--type-kop-32-bold);
+  color: var(--color-text);
+}
+
+.study-time-panel__planned {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.study-time-panel__chart {
+  display: flex;
+  justify-content: space-between;
+}
+
+.study-time-panel__legend {
+  display: flex;
+  gap: var(--space-200);
+}
+
+.study-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-075);
+  width: 36px;
+}
+
+.study-bar__chart {
+  overflow: visible;
+}
+
+.study-bar__bar {
+  /* STAP 4 — CSS animeert naar de nieuwe hoogte.
+     y beweegt mee: in SVG is y = 0 bovenaan, zo groeit de staaf omhoog */
+  y: var(--bar-y);
+  height: var(--bar-h);
+  transition:
+    y 0.5s var(--ease-out),
+    height 0.5s var(--ease-out);
+}
+
+/* BIJ HET LADEN — beginwaarde: de staven groeien vanaf 0 */
+@starting-style {
+  .study-bar__bar {
+    y: var(--chart-h);
+    height: 0;
+  }
+}
+
+.study-bar__bar--planned {
+  fill: var(--color-primary-subtle);
+  stroke: var(--color-primary);
+  stroke-width: 1;
+}
+
+.study-bar__bar--studied {
+  fill: var(--color-primary);
+  transition-delay: 0.08s;
+}
+
+.study-bar__label {
+  font: var(--type-klein-12-medium);
+  color: var(--color-text-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-bar__bar {
+    transition: none;
+  }
+}
+.study-time-panel.clickable-card:hover {
+  box-shadow: none;
+}

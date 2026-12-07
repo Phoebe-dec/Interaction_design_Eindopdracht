@@ -1,0 +1,66 @@
+.file-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  padding: var(--space-200);
+  border: 1.5px dashed var(--color-border-high);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface-low);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.file-input:hover,
+.file-input--dragging {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-subtle);
+}
+
+/* :has() — verborgen inputveld ernaast heeft focus? Dan krijgt het zichtbare vak een rand */
+.file-input:has(+ input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.file-input--invalid {
+  border-color: var(--color-deadline-text);
+}
+
+.file-input--chosen {
+  border-style: solid;
+  border-color: var(--color-border-low);
+  background-color: var(--color-surface-lowest);
+  cursor: default;
+}
+
+.file-input--chosen:hover {
+  border-color: var(--color-border-low);
+  background-color: var(--color-surface-lowest);
+}
+
+.file-input__icon {
+  color: var(--color-primary-text);
+}
+
+.file-input__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+}
+
+.file-input__title,
+.file-input__name {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}
+
+.file-input__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.file-input__hint {
+  font: var(--type-klein-12-regular);
+  color: var(--color-text-subtle);
+}

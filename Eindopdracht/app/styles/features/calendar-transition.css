@@ -1,0 +1,87 @@
+/* ==========================================================================
+   CALENDAR TRANSITION — overgang van het raster bij Dag/Week/Maand,
+   vorige/volgende en Vandaag (lib/calendarTransition.ts).
+   <html data-calendar-transition="…"> staat enkel aan tijdens zo'n overgang,
+   dus paginawissels gebruiken nog altijd page-transition.css.
+   Wat elke overgang binnen een pagina deelt (rest van de pagina blijft
+   staan, meldingen in een eigen laag, opzij schuiven) staat in
+   layout/page-transition.css.
+   ========================================================================== */
+
+[data-calendar-transition] :is(.time-grid, .month-grid) {
+  view-transition-name: calendar-grid;
+}
+
+/* Het raster verspringt niet van grootte: oud en nieuw op hun eigen maat */
+::view-transition-group(calendar-grid) {
+  animation: none;
+}
+
+::view-transition-old(calendar-grid),
+::view-transition-new(calendar-grid) {
+  height: auto;
+}
+
+/* ---------- Dag / Week / Maand & Vandaag: zacht overvloeien ---------- */
+html:is([data-calendar-transition='view'], [data-calendar-transition='today'])::view-transition-old(calendar-grid) {
+  animation: calendar-out 0.2s ease-out both;
+}
+
+html:is([data-calendar-transition='view'], [data-calendar-transition='today'])::view-transition-new(calendar-grid) {
+  animation: calendar-in var(--duration-enter) var(--ease-out) 0.05s both;
+}
+
+/* ---------- Volgende / vorige: raster schuift opzij ----------
+   view-slide-out / view-slide-in: gedeeld met de tabbladen (page-transition.css) */
+html[data-calendar-transition='next']::view-transition-old(calendar-grid) {
+  animation: view-slide-out var(--duration-exit) var(--ease-in) both;
+  --view-shift: calc(var(--motion-shift) * -1);
+}
+
+html[data-calendar-transition='next']::view-transition-new(calendar-grid) {
+  animation: view-slide-in var(--duration-enter) var(--ease-out) 0.06s both;
+  --view-shift: var(--motion-shift);
+}
+
+html[data-calendar-transition='previous']::view-transition-old(calendar-grid) {
+  animation: view-slide-out var(--duration-exit) var(--ease-in) both;
+  --view-shift: var(--motion-shift);
+}
+
+html[data-calendar-transition='previous']::view-transition-new(calendar-grid) {
+  animation: view-slide-in var(--duration-enter) var(--ease-out) 0.06s both;
+  --view-shift: calc(var(--motion-shift) * -1);
+}
+
+@keyframes calendar-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes calendar-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+/* Periode-tekst ("16 – 22 nov 2026") komt zacht in beeld bij elke wissel */
+.calendar-toolbar__range-text {
+  display: inline-block;
+  animation: calendar-range-in 0.35s var(--ease-out) both;
+}
+
+@keyframes calendar-range-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-toolbar__range-text {
+    animation: none;
+  }
+}

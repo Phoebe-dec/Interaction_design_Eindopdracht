@@ -1,0 +1,45 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--layout-nav-width) minmax(0, 1fr) var(--layout-aside-width);
+  gap: var(--layout-gap);
+  height: 100vh;
+  padding: var(--space-200) var(--layout-gap);
+  background-color: var(--color-surface-page);
+}
+
+.app-shell__main {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-shell__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-shell--no-aside {
+  grid-template-columns: var(--layout-nav-width) minmax(0, 1fr);
+}
+
+@media (min-width: 60em) {
+  /* :has() — bevat de app een pagina met .page--body-scroll? Dan scrolt de body */
+  .app-shell:has(.page--body-scroll) {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .app-shell:has(.page--body-scroll) .side-nav {
+    position: sticky;
+    top: var(--space-200);
+    align-self: start;
+    height: calc(100vh - 2 * var(--space-200));
+  }
+
+  .page--body-scroll {
+    overflow-y: visible;
+  }
+}

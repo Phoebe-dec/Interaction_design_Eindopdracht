@@ -1,0 +1,14 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface-lowest);
+  border-radius: var(--radius-lg);
+}
+
+.panel--md {
+  padding: var(--space-250);
+}
+
+.panel--lg {
+  padding: var(--space-300);
+}

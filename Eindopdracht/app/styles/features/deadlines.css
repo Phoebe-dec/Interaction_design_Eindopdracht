@@ -1,0 +1,149 @@
+.deadlines-panel {
+  flex: 0 1 auto;
+  gap: var(--space-150);
+  min-height: 0;
+}
+
+.deadlines-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+  min-height: 0;
+  margin-right: calc(var(--space-100) * -1);
+  padding-right: var(--space-100);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  --exit-gap: var(--space-150);
+}
+
+.deadlines-panel__list > * {
+  flex-shrink: 0;
+}
+
+.deadline-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  padding: var(--space-075) var(--space-150);
+  border: 1px solid transparent;
+  border-radius: var(--radius-l);
+  background-color: var(--deadline-bg);
+}
+
+.deadline-item--late {
+  --deadline-bg: var(--color-surface-lowest);
+  --deadline-meta: var(--color-text-subtle);
+  --deadline-countdown: var(--color-deadline-text);
+  border: 1.5px solid var(--color-deadline-text);
+}
+
+.deadline-item--urgent {
+  --deadline-bg: var(--color-deadline-subtle);
+  --deadline-meta: var(--color-text-muted);
+  --deadline-countdown: var(--color-deadline-text);
+}
+
+.deadline-item--todo {
+  --deadline-bg: var(--color-surface-lowest);
+  --deadline-meta: var(--color-text-subtle);
+  --deadline-countdown: var(--color-text-subtle);
+  border-color: var(--color-border-low);
+}
+
+.deadline-item--submitted {
+  --deadline-bg: var(--color-surface-low);
+  --deadline-meta: var(--color-text-subtle);
+  --deadline-countdown: var(--color-text-subtle);
+  padding: var(--space-150);
+}
+
+.deadline-item__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.deadline-item__title {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.deadline-item__title:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.deadline-item--submitted .deadline-item__title {
+  color: var(--color-text-subtle);
+}
+
+.deadline-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-025) var(--space-100);
+  font: var(--type-klein-12-regular);
+  color: var(--deadline-meta);
+}
+
+.deadline-item__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+  font-weight: var(--font-weight-bold);
+  color: var(--deadline-countdown);
+}
+
+.deadlines-panel__empty {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.deadline-item {
+  position: relative;
+}
+
+.deadline-item__dismiss {
+  position: absolute;
+  top: var(--space-050);
+  right: var(--space-050);
+}
+
+/* :has() — heeft de deadline een kruisje? Dan krijgt de tekst rechts ruimte */
+.deadline-item:has(.deadline-item__dismiss) .deadline-item__info {
+  padding-right: var(--space-250);
+}
+
+.deadline-item {
+  --deadline-hover-border: var(--color-border);
+  --deadline-selected: var(--color-primary);
+  transition:
+    box-shadow var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.deadline-item--late,
+.deadline-item--urgent {
+  --deadline-hover-border: var(--color-deadline-text);
+  --deadline-selected: var(--color-deadline-text);
+}
+
+.deadline-item.clickable-card:hover {
+  border-color: var(--deadline-hover-border);
+  box-shadow: var(--shadow-small);
+}
+
+.deadline-item--selected,
+.deadline-item--selected.clickable-card:hover {
+  border-color: var(--deadline-selected);
+  box-shadow: 0 0 0 1px var(--deadline-selected);
+}
+
+.deadline-item--selected.clickable-card:hover {
+  box-shadow: var(--shadow-small), 0 0 0 1px var(--deadline-selected);
+}

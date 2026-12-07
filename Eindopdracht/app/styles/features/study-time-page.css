@@ -1,0 +1,65 @@
+/* ==========================================================================
+   STUDIETIJD-PAGINA — StudyTimePage, CourseProgress, StudyBlockRow (Figma 18)
+   ========================================================================== */
+
+.study-time-page__range {
+  margin-left: var(--space-050);
+  font: var(--type-titel-16-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.study-time-page__legend {
+  display: flex;
+  gap: var(--space-200);
+}
+
+.study-time-page__empty {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+/* ---------- Grafiek "Per dag" ----------
+   Hergebruikt StudyBar met size="lg": 48px per uur, 160px hoog, 18px breed. */
+.study-chart {
+  display: flex;
+  gap: var(--space-200);
+}
+
+.study-chart .study-bar {
+  flex: 1;
+  gap: var(--space-100);
+  width: auto;
+}
+
+.study-bar--today .study-bar__label {
+  font: var(--type-klein-12-bold);
+  color: var(--color-text);
+}
+
+/* ---------- Per vak ---------- */
+.study-time-page__courses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.course-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-075);
+}
+
+.course-progress__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-100);
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.course-progress__course {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}
+

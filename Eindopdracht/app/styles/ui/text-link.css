@@ -1,0 +1,22 @@
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary-text);
+  white-space: nowrap;
+}
+
+.text-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.text-link--sm {
+  gap: var(--space-050);
+  min-height: 24px;
+  font: var(--type-klein-12-semibold);
+}
+
+.text-link--md {
+  gap: var(--space-075);
+  font: var(--type-tekst-14-semibold);
+}

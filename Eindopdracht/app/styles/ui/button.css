@@ -1,0 +1,61 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-100);
+  min-height: var(--control-height);
+  padding: var(--space-150) var(--space-250);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: var(--type-tekst-14-semibold);
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button--block {
+  width: 100%;
+}
+
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-text);
+}
+
+.button--secondary {
+  background-color: var(--color-surface-lowest);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-low);
+}
+
+.button--danger {
+  background-color: var(--color-surface-lowest);
+  border-color: var(--color-deadline-text);
+  color: var(--color-deadline-text);
+}
+
+.button--danger:hover:not(:disabled) {
+  background-color: var(--color-deadline-subtle);
+}
+
+/* Twee knoppen naast elkaar die elk de helft innemen */
+.button-row {
+  display: flex;
+  gap: var(--space-100);
+}
+
+.button-row > .button {
+  flex: 1;
+}

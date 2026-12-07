@@ -1,0 +1,23 @@
+.stat-card {
+  flex: 1;
+  gap: var(--space-200);
+  min-width: 0;
+}
+
+.stat-card__label,
+.stat-card__suffix {
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.stat-card__figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-100);
+  white-space: nowrap;
+}
+
+.stat-card__value {
+  font: var(--type-kop-32-bold);
+  color: var(--color-text);
+}

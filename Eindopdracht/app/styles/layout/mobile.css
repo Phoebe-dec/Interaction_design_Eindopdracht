@@ -1,0 +1,387 @@
+/* ==========================================================================
+   MOBIEL — alles wat anders is op een smal scherm (< 960px).
+   Alles staat binnen deze ene media query, dus de desktopversie blijft
+   exact zoals ze was. Dit bestand wordt als laatste geladen (main.css),
+   zodat het de gewone regels overschrijft.
+
+   Wat er anders is:
+   1. De pagina scrolt als één geheel (op desktop scrolt elk paneel apart).
+   2. De navigatie wordt een balk onderaan, binnen bereik van je duim.
+   3. Alles staat onder elkaar in één kolom.
+   4. De kalender: weekweergave scrolt horizontaal, maand toont icoontjes.
+   5. Panelen en meldingen nemen de volle breedte.
+   ========================================================================== */
+
+@media (max-width: 59.99em) {
+  /* Gefocuste elementen schuiven nooit achter de navigatiebalk */
+  html {
+    scroll-padding-bottom: var(--mobile-nav-space);
+  }
+
+  /* ---------- 1. App-raster: één kolom, de pagina scrolt ---------- */
+  .app-shell,
+  .app-shell--no-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+    height: auto;
+    min-height: 100dvh;
+    padding: var(--space-200) var(--space-200)
+      calc(var(--mobile-nav-space) + var(--space-200));
+  }
+
+  .app-shell__main {
+    flex-direction: column;
+  }
+
+  .app-shell__aside {
+    gap: var(--space-200);
+    overflow: visible;
+  }
+
+  .page {
+    gap: var(--space-200);
+    overflow: visible;
+  }
+
+  /* ---------- 2. Navigatie: balk onderaan ----------
+     Zelfde items en dezelfde schuivende indicator als op desktop: die meet
+     zowel x als y, dus hij schuift hier gewoon horizontaal. */
+  .side-nav {
+    position: fixed;
+    right: var(--space-150);
+    bottom: calc(var(--mobile-nav-offset) + env(safe-area-inset-bottom, 0px));
+    left: var(--space-150);
+    z-index: var(--z-mobile-nav);
+    flex-direction: row;
+    justify-content: space-between;
+    height: var(--mobile-nav-height);
+    padding: var(--space-100) var(--space-200);
+    border: 1px solid var(--color-border-low);
+    box-shadow: var(--shadow-toast);
+  }
+
+  /* De drie middelste items worden gewone kinderen van de balk,
+     zodat alle vijf knoppen even ver uit elkaar staan. */
+  .side-nav__items {
+    display: contents;
+  }
+
+  .side-nav__logo {
+    margin-bottom: 0;
+  }
+
+  .side-nav__profile {
+    margin-top: 0;
+  }
+
+  /* Teller op de inbox: binnen de balk houden */
+  .nav-item__count {
+    top: 0;
+    right: 0;
+  }
+
+  /* ---------- 3. Alles onder elkaar ---------- */
+  .page__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Vaste breedtes van zijkolommen gelden niet meer */
+  .page__row > *,
+  .page__row > .inbox-detail,
+  .page__row > .profile-page__column--side,
+  .page__row > .course-page__side {
+    flex: none;
+  }
+
+  /* Koppen: titel iets kleiner, knoppen mogen onder de titel */
+  .page-header__row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .page-header__actions {
+    flex-wrap: wrap;
+  }
+
+  .page-header__title,
+  .profile-hero__name {
+    font: var(--type-kop-28-bold);
+  }
+
+  .page-header__breadcrumb {
+    white-space: normal;
+  }
+
+  /* Tabbladen met iconen (vakpagina): passen niet naast elkaar met tekst.
+     Niet-actieve tabbladen tonen enkel hun icoon, het actieve icoon + tekst.
+     De tekst blijft in de HTML voor schermlezers (toegankelijke naam). */
+  .tabs--icons {
+    justify-content: space-between;
+  }
+
+  .tabs--icons .tabs__tab {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-100);
+    padding-inline: var(--space-100);
+  }
+
+  .tabs--icons .tabs__icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .tabs--icons .tabs__tab:not(.tabs__tab--active) .tabs__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Modulepagina: bestand met icoon + titel bovenaan, knop eronder */
+  .module-section .list-row {
+    flex-wrap: wrap;
+  }
+
+  .module-section .list-row > .button {
+    flex: 1 0 100%;
+  }
+
+  /* Vakken: één kolom, ook op een heel smal scherm (320px) */
+  .course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-200);
+  }
+
+  /* Profiel */
+  .profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-250);
+    padding: var(--space-300);
+  }
+
+  .profile-page__credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-field {
+    flex-wrap: wrap;
+    row-gap: var(--space-025);
+  }
+
+  /* Inbox: lijst óf detail (geen plaats voor beide naast elkaar).
+     Een open melding verbergt de lijst; "Sluiten" brengt je terug. */
+  .page__row:has(> .inbox-detail) > .inbox-list {
+    display: none;
+  }
+
+  /* Studietijd-grafiek: 7 dagen passen naast elkaar */
+  .study-chart {
+    gap: var(--space-050);
+  }
+
+  /* ---------- 4. Kalender ---------- */
+  /* Het kalenderpaneel vult het eerste scherm; deadlines en studietijd
+     staan eronder. Binnen het paneel scrolt het urenraster zelf. */
+  /* Het paneel is zo hoog als zijn inhoud. Het urenraster krijgt zelf een
+     vaste hoogte en scrolt binnenin: zo blijft er ook op een laag scherm
+     (iPhone SE) altijd een groot stuk kalender zichtbaar, hoeveel er ook
+     boven staat (melding, filters …). */
+  .calendar-panel {
+    flex: none;
+    height: auto;
+    overflow: clip;
+  }
+
+  .time-grid__scroll {
+    flex: none;
+    height: max(20rem, 55svh);
+  }
+
+  .month-grid {
+    min-height: 26rem;
+  }
+
+  .calendar-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-150);
+  }
+
+  .calendar-toolbar {
+    flex-wrap: wrap;
+    gap: var(--space-150);
+  }
+
+  /* "Vandaag" links, pijltjes rechts, over de volle breedte */
+  .calendar-toolbar__period {
+    flex: 1 1 100%;
+  }
+
+  .calendar-toolbar__period > :nth-child(2) {
+    margin-left: auto;
+  }
+
+  /* Periode-tekst ("16 – 22 november 2026") weg: de titel erboven zegt al
+     welke dag/week/maand het is. Schermlezers horen hem nog wel (aria-live). */
+  .calendar-toolbar__range {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Dag / Week / Maand over de volle breedte: grotere tikvlakken */
+  .calendar-toolbar .segmented {
+    width: 100%;
+  }
+
+  .calendar-toolbar .segmented__option {
+    flex: 1;
+  }
+
+  .calendar-filter-bar {
+    flex-wrap: wrap;
+    column-gap: var(--space-200);
+  }
+
+  /* Weekweergave (3 of meer dagkolommen): 7 dagen passen niet op een
+     gsm. Het raster houdt een leesbare breedte en scrolt horizontaal. */
+  .time-grid:has(.day-header:nth-of-type(3)) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .time-grid:has(.day-header:nth-of-type(3)) > * {
+    min-width: 40rem;
+  }
+
+  /* Maandweergave: de vakjes zijn te smal voor tekst. Items worden
+     gekleurde icoontjes naast elkaar (de knop van de dag heeft al een
+     aria-label met het aantal items). */
+  .month-day {
+    padding: var(--space-050);
+  }
+
+  .month-day__items {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .month-item {
+    width: auto;
+    padding: var(--space-025);
+  }
+
+  .month-item__label {
+    display: none;
+  }
+
+  .month-day__more {
+    padding: 0;
+  }
+
+  /* ---------- 5. Panelen en meldingen ---------- */
+  .side-panel {
+    padding: var(--space-100);
+  }
+
+  .side-panel__panel {
+    width: 100%;
+    padding: var(--space-200);
+  }
+
+  /* Toast: actie onder de tekst, sluitknop rechtsboven */
+  .toast {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-050) var(--space-150);
+  }
+
+  .toast > .text-link {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    padding-inline: 0;
+  }
+
+  .toast > .icon-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  /* "Nu bezig" + snackbar: vast onderaan het scherm, boven de navigatie
+     (zoals de roostermelding vast bovenaan staat), niet in de kalender. */
+  .calendar-notifications {
+    position: fixed;
+    bottom: calc(var(--mobile-nav-space) + var(--space-100));
+    width: calc(100% - 2 * var(--space-150));
+    max-width: 560px;
+  }
+
+  .snackbar__message {
+    white-space: normal;
+  }
+
+  /* Snackbar op de andere pagina's: boven de navigatiebalk */
+  .page-notifications {
+    bottom: calc(var(--mobile-nav-space) + var(--space-100));
+    width: calc(100% - 2 * var(--space-200));
+    text-align: center;
+  }
+
+  .alert {
+    top: var(--space-150);
+    right: var(--space-150);
+    width: calc(100vw - 2 * var(--space-150));
+  }
+}
+
+/* ==========================================================================
+   TABLET (600 – 960px): mobiele layout, maar met een grote kalender.
+   Het urenraster krijgt zijn volle hoogte (geen klein scrollvenster) en de
+   pagina scrolt. De dagkoppen blijven bovenaan plakken.
+   ========================================================================== */
+@media (min-width: 37.5em) and (max-width: 59.99em) {
+  .calendar-panel {
+    height: auto;
+    overflow: clip; /* clip i.p.v. hidden: anders plakt de kop niet */
+  }
+
+  .time-grid__scroll {
+    flex: none;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  /* Weekweergave past op een tablet: niet horizontaal scrollen */
+  .time-grid:has(.day-header:nth-of-type(3)) {
+    overflow-x: visible;
+  }
+
+  .time-grid:has(.day-header:nth-of-type(3)) > * {
+    min-width: 0;
+  }
+
+  /* Dagkoppen plakken bovenaan terwijl je door de dag scrolt */
+  .time-grid > .time-grid__row:first-child {
+    position: sticky;
+    top: 0;
+    z-index: 6; /* boven de blokken in het raster */
+    background-color: var(--color-surface-lowest);
+  }
+
+  .month-grid {
+    min-height: 40rem;
+  }
+}

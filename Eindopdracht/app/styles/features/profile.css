@@ -1,0 +1,158 @@
+/* ==========================================================================
+   PROFIEL — ProfilePage, ProfileHero, ProfileField, CreditTile, SettingRow (Figma 20)
+   ========================================================================== */
+
+.profile-page__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+}
+
+.page__row > .profile-page__column--side {
+  flex: 0 0 420px;
+}
+
+/* ---------- ProfileHero ---------- */
+.profile-hero {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-400);
+  padding: var(--space-400);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary-subtle);
+}
+
+.profile-hero__photo {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 176px;
+  height: 176px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-lowest);
+}
+
+.profile-hero__photo-button {
+  position: absolute;
+  top: 132px;
+  left: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-lowest);
+  color: var(--color-text);
+  box-shadow: var(--shadow-small);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.profile-hero__photo-button:hover {
+  background-color: var(--color-surface-low);
+}
+
+.profile-hero__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-150);
+  min-width: 0;
+}
+
+.profile-hero__eyebrow {
+  font: var(--type-label-12-bold);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-primary-text);
+  text-transform: uppercase;
+}
+
+.profile-hero__name {
+  font: var(--type-kop-32-bold);
+  color: var(--color-text);
+}
+
+.profile-hero__tagline {
+  font: var(--type-tekst-16-medium);
+  color: var(--color-text-muted);
+}
+
+.profile-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+}
+
+/* ---------- ProfileField ---------- */
+.profile-page__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.profile-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+}
+
+.profile-field__icon {
+  color: var(--color-text-muted);
+}
+
+.profile-field__label {
+  flex-shrink: 0;
+  width: 130px;
+  font: var(--type-tekst-14-medium);
+  color: var(--color-text-subtle);
+}
+
+.profile-field__value {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}
+
+/* ---------- Studiepunten (NumberTile) ---------- */
+.profile-page__credits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-150);
+}
+
+/* ---------- SettingRow ---------- */
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+}
+
+.setting-row--boxed {
+  padding: var(--space-200);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface-low);
+}
+
+.setting-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-025);
+  min-width: 0;
+}
+
+.setting-row__title {
+  font: var(--type-tekst-14-semibold);
+  color: var(--color-text);
+}
+
+.setting-row__description {
+  font: var(--type-klein-12-regular);
+  color: var(--color-text-subtle);
+}
