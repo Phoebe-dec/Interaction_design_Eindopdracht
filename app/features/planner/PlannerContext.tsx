@@ -77,13 +77,22 @@ export function PlannerProvider({ now, simulateRosterChange = true, children }: 
   }, [state.alert])
 
   // Darkmode: standaard (null) volgt de app het besturingssysteem via
-  // color-scheme + light-dark() in tokens.css. Zet je de schakelaar in
+  // @media (prefers-color-scheme) + light-dark() in tokens.css. Zet je de schakelaar in
   // Profiel, dan wint die keuze via <html data-theme="…">.
   useEffect(() => {
     const root = document.documentElement
     if (state.settings.darkMode === null) delete root.dataset.theme
     else root.dataset.theme = state.settings.darkMode ? 'dark' : 'light'
   }, [state.settings.darkMode])
+
+  // Verandert je systeem van thema, dan vervalt je eigen keuze: de app en de
+  // schakelaar in Profiel volgen het systeem opnieuw.
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const followSystem = () => dispatch({ type: 'settings/update', settings: { darkMode: null } })
+    media.addEventListener('change', followSystem)
+    return () => media.removeEventListener('change', followSystem)
+  }, [])
 
   const value = useMemo(() => ({ state, dispatch, now }), [state, now])
   return <PlannerContext.Provider value={value}>{children}</PlannerContext.Provider>

@@ -16,7 +16,7 @@
   background-color: var(--color-primary-subtle);
 }
 
-/* Focus op het verborgen bestandsveld → rand rond het vak */
+/* :has() — verborgen inputveld ernaast heeft focus? Dan krijgt het zichtbare vak een rand */
 .file-input:has(+ input:focus-visible) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

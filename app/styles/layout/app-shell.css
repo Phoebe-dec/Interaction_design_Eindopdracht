@@ -18,26 +18,20 @@
   flex-direction: column;
   gap: var(--layout-gap);
   min-height: 0;
-  overflow: hidden; /* geen scrollbar in de kolom zelf: de Indienen-lijst scrolt */
+  overflow: hidden;
 }
 
-/* Zonder rechterkolom neemt de inhoud de volle breedte */
 .app-shell--no-aside {
   grid-template-columns: var(--layout-nav-width) minmax(0, 1fr);
 }
 
-/* ---------- Pagina's die met de body meescrollen ----------
-   Studietijd, vak (+ module), profiel en scores: één scrollbalk op de body
-   (rechts van het venster) i.p.v. een scrollbalk in de hoofdkolom.
-   Het dashboard blijft een vast scherm: daar scrolt elk paneel zelf.
-   Enkel op desktop: op mobiel scrolt de body al (layout/mobile.css). */
 @media (min-width: 60em) {
+  /* :has() — bevat de app een pagina met .page--body-scroll? Dan scrolt de body */
   .app-shell:has(.page--body-scroll) {
     height: auto;
     min-height: 100vh;
   }
 
-  /* De zijbalk blijft staan terwijl de pagina scrolt, even hoog als voordien */
   .app-shell:has(.page--body-scroll) .side-nav {
     position: sticky;
     top: var(--space-200);

@@ -1,7 +1,3 @@
-/* ==========================================================================
-   PAPER PLANE — animatie bij het indienen van een opdracht (lib/paperPlane.ts)
-   ========================================================================== */
-
 .paper-flight {
   position: fixed;
   inset: 0;
@@ -10,7 +6,6 @@
   pointer-events: none;
 }
 
-/* Het blaadje papier (eerst zo groot als de kaart) */
 .paper-flight__sheet {
   position: absolute;
   overflow: hidden;
@@ -19,7 +14,6 @@
   will-change: left, top, width, height, transform;
 }
 
-/* Kopie van de kaart: zelfde uiterlijk, maar zonder interactie */
 .paper-flight__content {
   position: absolute;
   top: 0;
@@ -28,8 +22,6 @@
   list-style: none;
 }
 
-/* Bovenhoeken die naar het midden vouwen.
-   De scharnier ligt telkens op de schuine lijn van de driehoek. */
 .paper-flight__flap {
   position: absolute;
   inset: 0;
@@ -47,8 +39,6 @@
   transform-origin: 75% 25%;
 }
 
-/* Vliegtuigje: volgt het pad via offset-path (gezet in JS).
-   Onzichtbaar tot de vlucht begint (na het opvouwen); de animatie maakt het zichtbaar. */
 .paper-flight__plane {
   position: absolute;
   opacity: 0;
@@ -58,6 +48,7 @@
   height: 30px;
   overflow: visible;
   offset-anchor: center;
+  /* STAP 4 — neus draait mee met de boog */
   offset-rotate: auto;
   filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.16));
 }
@@ -80,7 +71,6 @@
   stroke-linecap: round;
 }
 
-/* Stippellijntje achter het vliegtuig */
 .paper-flight__trail {
   position: absolute;
   inset: 0;
@@ -98,7 +88,6 @@
   opacity: 0.55;
 }
 
-/* Masker dat het spoor meetekent (pathLength = 1) */
 .paper-flight__trail-mask {
   fill: none;
   stroke: #fff;
@@ -107,7 +96,7 @@
   stroke-dashoffset: 1;
 }
 
-/* Echte kaart is even onzichtbaar terwijl haar kopie wegvliegt */
+/* Echte kaart verborgen terwijl de kopie wegvliegt */
 .deadline-item--sending {
   visibility: hidden;
 }

@@ -43,21 +43,15 @@ const tabs: Array<{ value: Tab; label: string; icon: LucideIcon }> = [
 
 const indexOfTab = (value: Tab) => tabs.findIndex((t) => t.value === value)
 
-/** Vakpagina (Figma 16 Overzicht, 16b Opdrachten). Het tabblad staat in de URL (?tab=…). */
 export function CoursePage({ detail }: { detail: CourseDetail }) {
   const { state, dispatch, now } = usePlanner()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const urlTab = (tabs.find((t) => t.value === params.get('tab'))?.value ?? 'overzicht') as Tab
-  // Eigen state naast de URL: een navigatie van React Router loopt async, maar
-  // de View Transition moet de wissel meteen (synchroon) zien gebeuren.
   const [tab, setTabState] = useState<Tab>(urlTab)
   useEffect(() => setTabState(urlTab), [urlTab])
-  // ?opdracht=… (vanuit een deadline op het dashboard) opent meteen die opdracht
   const [selectedId, setSelectedId] = useState<string | null>(() => params.get('opdracht'))
-  /** Opdracht waarvoor het indien-paneel open staat */
   const [submitting, setSubmitting] = useState<Deadline | null>(null)
-  /** Opdracht die nu als papieren vliegtuigje wegvliegt */
   const [sendingId, setSendingId] = useState<string | null>(null)
 
   const courseLessons = state.lessons.filter((l) => l.course === detail.course)
@@ -68,29 +62,25 @@ export function CoursePage({ detail }: { detail: CourseDetail }) {
   const selected = [...open, ...submitted].find((d) => d.id === selectedId) ?? open[0] ?? submitted[0]
   const dueTomorrow = open.filter((d) => deadlineStatus(d, now) === 'urgent').length
 
-  /** De kaarten van de opdrachten per id (om te scrollen en voor het vliegtuigje) */
   const cardRefs = useRef(new Map<string, HTMLLIElement>())
 
-  // Vanuit een deadline geopend: de gekozen opdracht in beeld scrollen
   const linkedId = params.get('opdracht')
   useEffect(() => {
     if (!linkedId) return
-    cardRefs.current.get(linkedId)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    cardRefs.current.get(linkedId)?.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' })
   }, [linkedId])
 
-  /** Ander tabblad: de inhoud schuift zacht opzij (styles/layout/page-transition.css) */
   const setTab = (value: Tab) => {
     if (value === tab) return
     const direction = indexOfTab(value) > indexOfTab(tab) ? 'next' : 'previous'
     scopedViewTransition('tabTransition', direction, () => setTabState(value))
-    // preventScrollReset: de pagina scrolt met de body mee, niet terug naar boven springen
     setParams(value === 'overzicht' ? {} : { tab: value }, { replace: true, preventScrollReset: true })
   }
   const openAssignment = (deadline: Deadline) => {
     setSelectedId(deadline.id)
     setTab('opdrachten')
   }
-  // Het studieblok-formulier staat op het dashboard
   const planFor = (deadline: Deadline) => navigate('/', { viewTransition: true, state: { planDeadlineId: deadline.id } })
 
   const deadlineItem = (deadline: Deadline, withSelection: boolean) => (
@@ -125,7 +115,6 @@ export function CoursePage({ detail }: { detail: CourseDetail }) {
           <Tabs label="Onderdelen van het vak" tabs={tabs} value={tab} onChange={setTab} />
         </PageHeader>
 
-        {/* Inhoud van het tabblad: schuift opzij bij een wissel (.tab-content) */}
         <div className="tab-content">
           {tab === 'overzicht' && (
             <div className="page__row">
@@ -265,7 +254,7 @@ export function CoursePage({ detail }: { detail: CourseDetail }) {
             const card = cardRefs.current.get(id) ?? null
             setSubmitting(null)
             setSendingId(id)
-            // De kaart vouwt zich op tot een vliegtuigje; daarna wordt ze echt ingediend
+            // Start het vliegtuigje; onFolded zet de opdracht op "ingediend"
             sendPaperPlane(card, {
               onFolded: () => {
                 dispatch({ type: 'deadline/submit', id, date: now.date, file, link })

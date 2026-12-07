@@ -1,7 +1,3 @@
-/* ==========================================================================
-   STUDIETIJD — StudyTimePanel, StudyBar
-   ========================================================================== */
-
 .study-time-panel {
   flex-shrink: 0;
   gap: var(--space-200);
@@ -34,8 +30,6 @@
   gap: var(--space-200);
 }
 
-/* ---------- StudyBar (custom SVG) ----------
-   De hoogtes worden in StudyBar.tsx berekend (uren × px per uur). */
 .study-bar {
   display: flex;
   flex-direction: column;
@@ -49,9 +43,8 @@
 }
 
 .study-bar__bar {
-  /* Groeit/krimpt vloeiend bij een nieuwe waarde (bv. blok afgevinkt,
-     andere week). y + height zijn hier CSS-eigenschappen van <rect>;
-     de waarden komen als variabelen uit StudyBar.tsx. */
+  /* STAP 4 — CSS animeert naar de nieuwe hoogte.
+     y beweegt mee: in SVG is y = 0 bovenaan, zo groeit de staaf omhoog */
   y: var(--bar-y);
   height: var(--bar-h);
   transition:
@@ -59,7 +52,7 @@
     height 0.5s var(--ease-out);
 }
 
-/* Bij het verschijnen groeien de staven vanaf de onderkant */
+/* BIJ HET LADEN — beginwaarde: de staven groeien vanaf 0 */
 @starting-style {
   .study-bar__bar {
     y: var(--chart-h);
@@ -67,8 +60,6 @@
   }
 }
 
-/* Lichte staaf: dunne rand in de hoofdkleur, zodat hij ook 3:1 contrast
-   heeft met de achtergrond (WCAG 1.4.11, grafische elementen) */
 .study-bar__bar--planned {
   fill: var(--color-primary-subtle);
   stroke: var(--color-primary);
@@ -90,7 +81,6 @@
     transition: none;
   }
 }
-/* Geen grijze rand bij hover op de kaart; de pijl-animatie van de link blijft */
 .study-time-panel.clickable-card:hover {
   box-shadow: none;
 }

@@ -1,14 +1,9 @@
-/* ==========================================================================
-   DEADLINES — DeadlinesPanel, DeadlineItem
-   ========================================================================== */
-
 .deadlines-panel {
-  flex: 0 1 auto; /* krimpt als de rechterkolom te klein is */
+  flex: 0 1 auto;
   gap: var(--space-150);
   min-height: 0;
 }
 
-/* Enkel de lijst scrolt, de kop blijft staan */
 .deadlines-panel__list {
   display: flex;
   flex-direction: column;
@@ -19,14 +14,13 @@
   overflow-y: auto;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  --exit-gap: var(--space-150); /* = gap: wegklikken sluit zonder gat (ui/exit-motion.css) */
+  --exit-gap: var(--space-150);
 }
 
 .deadlines-panel__list > * {
   flex-shrink: 0;
 }
 
-/* ---------- DeadlineItem ---------- */
 .deadline-item {
   display: flex;
   align-items: center;
@@ -37,7 +31,6 @@
   background-color: var(--deadline-bg);
 }
 
-/* Statussen */
 .deadline-item--late {
   --deadline-bg: var(--color-surface-lowest);
   --deadline-meta: var(--color-text-subtle);
@@ -111,7 +104,6 @@
   color: var(--color-text-subtle);
 }
 
-/* Kruisje rechtsboven bij te laat / ingediend */
 .deadline-item {
   position: relative;
 }
@@ -122,15 +114,11 @@
   right: var(--space-050);
 }
 
-/* Titel loopt niet onder het kruisje */
+/* :has() — heeft de deadline een kruisje? Dan krijgt de tekst rechts ruimte */
 .deadline-item:has(.deadline-item__dismiss) .deadline-item__info {
   padding-right: var(--space-250);
 }
 
-/* ---------- Hover en selectie ----------
-   Geen extra rand rond de kaart (de algemene hover van .clickable-card):
-   bij een kaart die al een rand heeft gaf dat een dubbele, dikke rand.
-   De kaart kleurt haar eigen rand en krijgt een zachte schaduw. */
 .deadline-item {
   --deadline-hover-border: var(--color-border);
   --deadline-selected: var(--color-primary);
@@ -139,8 +127,6 @@
     border-color var(--duration-fast) ease;
 }
 
-/* Te late en dringende opdrachten: rand in de deadlinekleur (rood), bij
-   hover én als ze geselecteerd zijn. Groen is voor de andere opdrachten. */
 .deadline-item--late,
 .deadline-item--urgent {
   --deadline-hover-border: var(--color-deadline-text);
@@ -152,8 +138,6 @@
   box-shadow: var(--shadow-small);
 }
 
-/* Geselecteerd (vakpagina → detail rechts): harde rand (eigen rand + 1px
-   erbuiten), ook tijdens hover in dezelfde kleur. */
 .deadline-item--selected,
 .deadline-item--selected.clickable-card:hover {
   border-color: var(--deadline-selected);

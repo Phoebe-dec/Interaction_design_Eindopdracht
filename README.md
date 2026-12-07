@@ -19,20 +19,54 @@ Productiebuild: `npm run build` en daarna `npm run start`.
 
 ## De 2 interacties
 
-1. **Studieblok afvinken → de grafiek groeit mee** (dashboard)
-   Klik op een studieblok in de kalender → *Markeer als gedaan*. De staaf
-   "Gestudeerd" in *Studietijd deze week* groeit vloeiend naar de nieuwe
-   hoogte. Ook op de pagina *Studietijd* groeien de staven bij het wisselen van
-   week. De grafiek is een eigen SVG
-   ([`StudyBar.tsx`](app/features/study-time/StudyBar.tsx),
-   [`study-time.css`](app/styles/features/study-time.css)).
-2. **Opdracht indienen → papieren vliegtuigje** (vakpagina)
-   Bij het indienen van een opdracht vouwt de kaart zich op tot een papieren
-   vliegtuigje dat met een boog wegvliegt
-   ([`paperPlane.ts`](app/lib/paperPlane.ts),
-   [`paper-plane.css`](app/styles/features/paper-plane.css)).
+### 1. Studieblok afvinken → de grafiek groeit mee (dashboard)
 
-Extra: de actieve achtergrond in de navigatie schuift naar het nieuwe item en
+Als je een studieblok afvinkt, groeit de staaf "Gestudeerd" vloeiend mee.
+
+1. **Klik:** "Markeer als gedaan" stuurt de actie `block/toggleDone`, die `done`
+   van het blok omdraait ([`plannerReducer.ts`](app/features/planner/plannerReducer.ts#L86)).
+2. **Uren:** `studyWeek()` telt per dag de uren op van alle blokken die `done`
+   zijn ([`selectors.ts`](app/features/planner/selectors.ts#L89)).
+3. **Hoogte:** uren × 30px per uur. Die hoogte gaat als CSS-variabele
+   (`--bar-h`, `--bar-y`) naar een SVG `<rect>`
+   ([`StudyBar.tsx`](app/features/study-time/StudyBar.tsx#L21)).
+4. **Animatie:** een `transition` van 0,5s op `y` en `height`
+   ([`study-time.css`](app/styles/features/study-time.css#L46)).
+
+**Bij het laden** groeien de staven vanaf 0 dankzij `@starting-style`, dat de
+beginwaarde van een nieuw element bepaalt
+([`study-time.css`](app/styles/features/study-time.css#L55)).
+
+### 2. Opdracht indienen → papieren vliegtuigje (vakpagina)
+
+Bij het indienen vouwt de kaart zich op tot een papieren vliegtuigje dat
+wegvliegt.
+
+Dit gebeurt met de Web Animations API op een **kopie** van de kaart
+(`cloneNode`); de echte kaart is intussen verborgen
+([`paperPlane.ts`](app/lib/paperPlane.ts#L65)).
+
+1. **Krimpen:** de kaart wordt een blaadje van 64px, de inhoud vervaagt
+   ([`animate()`](app/lib/paperPlane.ts#L96)).
+2. **Vouwen:** de bovenhoeken vouwen naar binnen met `rotate3d`, `clip-path`
+   snijdt de hoeken weg ([`rotate3d`](app/lib/paperPlane.ts#L113)).
+3. **Dichtklappen:** het blaadje draait dicht en verdwijnt, het
+   SVG-vliegtuigje verschijnt ([`rotateY`](app/lib/paperPlane.ts#L143)).
+4. **Vliegen:** het vliegtuigje volgt een boog (`offset-path`),
+   `offsetDistance` gaat van 0 naar 100%
+   ([`offsetDistance`](app/lib/paperPlane.ts#L152)).
+
+- **Volgorde:** `await` wacht tot een stap klaar is (`.finished`).
+- **Meedraaien:** `offset-rotate: auto` richt de neus volgens de boog
+  ([`paper-plane.css`](app/styles/features/paper-plane.css#L51)).
+- **Stippellijn:** een SVG-masker maakt ze geleidelijk zichtbaar via
+  `stroke-dashoffset` ([`maskPath`](app/lib/paperPlane.ts#L164)).
+- **Status:** na het vouwen zet `onFolded` de opdracht op "ingediend"
+  ([`CoursePage.tsx`](app/features/courses/CoursePage.tsx#L256)).
+
+### Extra
+
+De actieve achtergrond in de navigatie schuift naar het nieuwe item en
 verandert onderweg van vorm, de Dag / Week / Maand-schakelaar heeft een
 schuivende "thumb", en studieblokken kun je verslepen in de kalender.
 
@@ -63,24 +97,31 @@ hovers, kalender, paginawissel, tabbladen en het wegklikken.
 
 ## De 2 nieuwe CSS features
 
-1. **`:has()`**
-   - [`side-nav.css`](app/styles/layout/side-nav.css): zolang de schuivende
-     indicator nog niet bestaat (eerste render op de server), tonen de items
-     zelf hun actieve kleur: `.side-nav:not(:has(.side-nav__indicator))`.
-   - [`deadlines.css`](app/styles/features/deadlines.css): een deadline met een
-     wegklik-knop krijgt rechts ruimte, zodat de titel niet onder het kruisje
-     loopt: `.deadline-item:has(.deadline-item__dismiss)`.
-   - [`file-input.css`](app/styles/ui/file-input.css): focusring op de zichtbare
-     knop als het verborgen bestandsveld focus heeft.
-   - [`app-shell.css`](app/styles/layout/app-shell.css): het raster laat de
-     body scrollen als de pagina dat vraagt: `.app-shell:has(.page--body-scroll)`.
-2. **`oklch()` + `color-mix()`**
-   - [`tokens.css`](app/styles/tokens.css): alle grijzen zijn
-     `oklch(lichtheid chroma 183)`. Tint 183 is de tint van de hoofdkleur, met
-     een heel kleine chroma: zo zit er een klein beetje van het groen in de
-     grijswaarden, terwijl de lichtheid (en dus het contrast) gelijk blijft.
-   - `--color-hover-tint: color-mix(in oklch, var(--color-text) 8%, transparent)`:
-     één hoverkleur die werkt op een lichte én een donkere achtergrond.
+### 1. `:has()`
+
+Met `:has()` style ik een element op basis van wat erin zit, zonder JavaScript.
+
+- **Deadline:** is er een kruisje, dan krijgt de tekst rechts ruimte
+  ([`deadlines.css`](app/styles/features/deadlines.css#L117)).
+- **Scrollen:** bevat de app een pagina met `.page--body-scroll`, dan scrolt de
+  body ([`app-shell.css`](app/styles/layout/app-shell.css#L29)).
+- **Navigatie:** is er nog geen schuivende indicator, dan kleurt het actieve
+  item zelf ([`side-nav.css`](app/styles/layout/side-nav.css#L119)).
+- **Bestand kiezen:** heeft het verborgen inputveld ernaast focus, dan krijgt
+  het zichtbare vak een focusrand
+  ([`file-input.css`](app/styles/ui/file-input.css#L19)).
+
+### 2. `oklch()` + `color-mix()`
+
+Hiermee krijgen mijn grijzen een klein beetje groen en werkt één hoverkleur in
+licht én donker.
+
+- **`oklch(lichtheid chroma tint)`:** 183 is de tint van mijn groen. De chroma
+  (kleurkracht) is heel laag, dus het blijft grijs. De lichtheid, en dus het
+  contrast, blijft zo goed als gelijk ([`tokens.css`](app/styles/tokens.css#L9)).
+- **`color-mix()`:** mengt 8% van de tekstkleur met transparant. De tekst is
+  donker in het lichte thema en licht in het donkere, dus de hover past zich
+  vanzelf aan ([`tokens.css`](app/styles/tokens.css#L111)).
 
 Ook gebruikt (niet als een van de 2 meegeteld): `light-dark()` voor het thema
 en `@starting-style` om de staven van de grafiek te laten groeien bij het

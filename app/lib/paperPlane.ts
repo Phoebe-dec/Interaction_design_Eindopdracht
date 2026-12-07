@@ -1,25 +1,9 @@
-/**
- * Opdracht indienen: de kaart vouwt zichzelf op tot een papieren vliegtuigje
- * en vliegt met een boog uit het scherm (richting de docent). Er blijft een
- * stippellijntje achter dat langzaam vervaagt.
- *
- * Technisch:
- *  1. een kopie van de kaart "wordt papier" en krimpt tot een vierkant blaadje
- *  2. de bovenhoeken vouwen naar het midden (CSS 3D: rotate3d)
- *  3. het blaadje klapt dicht en wordt een vliegtuigje
- *  4. het vliegtuigje volgt een offset-path, het spoor tekent zich mee
- *
- * Alles staat in een losse laag bovenop de pagina en wordt daarna opgeruimd.
- * Bij prefers-reduced-motion gebeurt er niets (enkel `onFolded`).
- */
-
 type SendOptions = {
-  /** Moment dat de kaart opgevouwen is: hier mag de echte status wijzigen. */
   onFolded?: () => void
 }
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
-const PAPER = 64 // grootte van het gevouwen blaadje (px)
+const PAPER = 64
 let flightCount = 0
 
 const div = (className: string) => {
@@ -34,7 +18,6 @@ const svg = <K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<st
   return element
 }
 
-/** Vliegtuigje dat naar rechts wijst (offset-rotate: auto draait het mee). */
 function createPlane() {
   const plane = svg('svg', { viewBox: '0 0 48 32', class: 'paper-flight__plane' })
   plane.append(
@@ -45,7 +28,6 @@ function createPlane() {
   return plane
 }
 
-/** Sierlijke boog: eerst omhoog, een lichte duik, dan rechtsboven het scherm uit. */
 function flightPath(startX: number, startY: number) {
   const endX = window.innerWidth + 80
   const endY = -80
@@ -68,7 +50,6 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
   const centerY = rect.top + rect.height / 2
   const radius = getComputedStyle(card).borderRadius || '12px'
 
-  /* ---------- Opbouw ---------- */
   const layer = div('paper-flight')
   layer.setAttribute('aria-hidden', 'true')
 
@@ -81,7 +62,7 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
     borderRadius: radius,
   })
 
-  // Kopie van de echte kaart, zodat het lijkt alsof díe kaart opvouwt
+  // KOPIE van de kaart, de echte kaart is intussen verborgen
   const content = card.cloneNode(true) as HTMLElement
   content.removeAttribute('id')
   content.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'))
@@ -97,6 +78,7 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
   const maskId = `paper-flight-mask-${++flightCount}`
   const trail = svg('svg', { class: 'paper-flight__trail' })
   const mask = svg('mask', { id: maskId, maskUnits: 'userSpaceOnUse' })
+  // STIPPELLIJN — masker dat de lijn geleidelijk zichtbaar maakt
   const maskPath = svg('path', { d, class: 'paper-flight__trail-mask', pathLength: 1 })
   mask.append(maskPath)
   const defs = svg('defs', {})
@@ -104,13 +86,14 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
   trail.append(defs, svg('path', { d, class: 'paper-flight__trail-line', mask: `url(#${maskId})` }))
 
   const plane = createPlane()
+  // De boog die het vliegtuigje volgt
   plane.style.offsetPath = `path('${d}')`
 
   layer.append(trail, sheet, plane)
   document.body.append(layer)
 
   try {
-    /* ---------- 1. Kaart wordt een blaadje papier ---------- */
+    // STAP 1 — kaart krimpt tot een blaadje van 64px (await = wachten tot de stap klaar is)
     const lift = 'translateY(-6px) rotate(-4deg)'
     await Promise.all([
       sheet.animate(
@@ -127,7 +110,7 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
       }).finished,
     ])
 
-    /* ---------- 2. Bovenhoeken vouwen naar het midden ---------- */
+    // STAP 2 — bovenhoeken vouwen naar binnen (rotate3d + clip-path)
     const foldTiming: KeyframeAnimationOptions = { duration: 360, easing: 'cubic-bezier(0.55, 0, 0.25, 1)', fill: 'forwards' }
     await Promise.all([
       flapLeft.animate(
@@ -153,10 +136,11 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
       ).finished,
     ])
 
+    // STATUS — opgevouwen: nu wordt de opdracht echt "ingediend"
     onFolded?.()
     onFolded = undefined
 
-    /* ---------- 3 + 4. Dichtklappen en wegvliegen ---------- */
+    // STAP 3 — blaadje klapt dicht
     sheet.animate(
       [
         { transform: lift, opacity: 1 },
@@ -165,9 +149,10 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
       { duration: 240, easing: 'ease-in', fill: 'forwards' },
     )
 
+    // STAP 4 — vliegtuigje volgt de boog: offsetDistance van 0 naar 100%
     const flightTiming: KeyframeAnimationOptions = { duration: 1400, fill: 'forwards' }
-    const launch = 'cubic-bezier(0.2, 0.8, 0.4, 1)' // blaadje → vliegtuig
-    const glide = 'cubic-bezier(0.4, 0, 0.7, 1)' // sierlijke vlucht, versnelt op het einde
+    const launch = 'cubic-bezier(0.2, 0.8, 0.4, 1)'
+    const glide = 'cubic-bezier(0.4, 0, 0.7, 1)'
     const flight = plane.animate(
       [
         { offsetDistance: '0%', opacity: 0, transform: 'scale(0.5)', easing: launch },
@@ -176,7 +161,7 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
       ],
       flightTiming,
     )
-    // Het spoor tekent zich precies achter het vliegtuigje mee …
+    // STIPPELLIJN — tekent zich mee achter het vliegtuigje
     maskPath.animate(
       [
         { strokeDashoffset: 1, easing: launch },
@@ -185,7 +170,6 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
       ],
       flightTiming,
     )
-    // … en vervaagt daarna langzaam
     const fade = trail.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: 1200,
       delay: 1000,
@@ -195,7 +179,6 @@ export async function sendPaperPlane(card: HTMLElement | null, { onFolded }: Sen
 
     await Promise.all([flight.finished, fade.finished])
   } finally {
-    // Ook als er iets misloopt: status bijwerken en laag opruimen
     onFolded?.()
     layer.remove()
   }

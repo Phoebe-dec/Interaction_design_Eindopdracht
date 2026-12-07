@@ -1,8 +1,3 @@
-/**
- * Alle wijzigingen aan de planner lopen via deze reducer.
- * Acties die je kan terugdraaien geven de snackbar een `undo`-actie mee
- * ("Ongedaan maken").
- */
 import { formatLongDate, isWeekend, type ISODate } from '~/lib/date'
 import { durationHours, formatHours, formatTimeRange } from '~/lib/time'
 import type { Deadline, InboxMessage, Lesson, Now, RosterChange, Settings, StudyBlock } from '~/data/types'
@@ -10,14 +5,12 @@ import type { Deadline, InboxMessage, Lesson, Now, RosterChange, Settings, Study
 export type Snackbar = {
   id: number
   message: string
-  /** Actie die alles terugzet zoals het was */
   undo?: PlannerAction
 }
 
 export type PlannerAlert = {
   title: string
   text: string
-  /** Les die opent bij "Bekijk melding" */
   lessonId?: string
 }
 
@@ -25,9 +18,7 @@ export type PlannerState = {
   lessons: Lesson[]
   blocks: StudyBlock[]
   deadlines: Deadline[]
-  /** Deadlines die je uit "Indienen" weggeklikt hebt (te laat of ingediend) */
   dismissedDeadlineIds: string[]
-  /** Modules die je als gedaan gemarkeerd hebt, sleutel "<vak-slug>/<week>" */
   doneModules: string[]
   messages: InboxMessage[]
   settings: Settings
@@ -61,11 +52,9 @@ export type PlannerAction =
 let snackbarId = 0
 const snackbar = (message: string, undo?: PlannerAction): Snackbar => ({ id: ++snackbarId, message, undo })
 
-/** Snackbar die de studieblokken terugzet zoals ze waren */
 const blocksSnackbar = (message: string, state: PlannerState) =>
   snackbar(message, { type: 'blocks/restore', blocks: state.blocks })
 
-/** "vrijdag 13:00 – 15:00" of "op zaterdag 21 november" */
 const when = (block: Pick<StudyBlock, 'date' | 'start' | 'end'>) =>
   isWeekend(block.date)
     ? `op ${formatLongDate(block.date)}`
@@ -73,7 +62,6 @@ const when = (block: Pick<StudyBlock, 'date' | 'start' | 'end'>) =>
 
 export function plannerReducer(state: PlannerState, action: PlannerAction): PlannerState {
   switch (action.type) {
-    /* ---------- Studieblokken ---------- */
     case 'block/add':
       return {
         ...state,
@@ -95,6 +83,7 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
         snackbar: blocksSnackbar('Studieblok verwijderd', state),
       }
 
+    // STAP 1 — klik op "Markeer als gedaan": `done` van het blok wordt omgedraaid
     case 'block/toggleDone': {
       const block = state.blocks.find((b) => b.id === action.id)
       if (!block) return state
@@ -121,7 +110,6 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
     case 'blocks/restore':
       return { ...state, blocks: action.blocks, snackbar: null }
 
-    /* ---------- Deadlines ---------- */
     case 'deadline/dismiss': {
       const deadline = state.deadlines.find((d) => d.id === action.id)
       if (!deadline) return state
@@ -156,7 +144,6 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
     case 'deadlines/restore':
       return { ...state, deadlines: action.deadlines, snackbar: null }
 
-    /* ---------- Inbox ---------- */
     case 'message/read':
       return {
         ...state,
@@ -180,7 +167,6 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
         snackbar: snackbar('Alle meldingen gelezen', { type: 'messages/restore', messages: state.messages }),
       }
 
-    /* ---------- Modules ---------- */
     case 'module/toggle':
       return {
         ...state,
@@ -189,11 +175,9 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
           : [...state.doneModules, action.key],
       }
 
-    /* ---------- Instellingen ---------- */
     case 'settings/update':
       return { ...state, settings: { ...state.settings, ...action.settings } }
 
-    /* ---------- Roosterwijziging ---------- */
     case 'roster/apply': {
       if (state.rosterApplied) return state
       const lessons = state.lessons.map((lesson) => {
@@ -228,12 +212,10 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
         lessons,
         rosterApplied: true,
         messages: [message, ...state.messages],
-        // Uitgezet in het profiel → wel in de inbox, maar geen pop-up
         alert: state.settings.rosterAlerts ? { title, text, lessonId: first.id } : null,
       }
     }
 
-    /* ---------- Meldingen ---------- */
     case 'snackbar/show':
       return { ...state, snackbar: snackbar(action.message) }
 
