@@ -23,77 +23,17 @@ Productiebuild: `npm run build` en daarna `npm run start`.
 
 Als je een studieblok afvinkt, groeit de staaf "Gestudeerd" vloeiend mee.
 
-1. **Klik:** "Markeer als gedaan" stuurt de actie `block/toggleDone`, die `done`
-   van het blok omdraait ([`plannerReducer.ts`](app/features/planner/plannerReducer.ts#L86)).
-2. **Uren:** `studyWeek()` telt per dag de uren op van alle blokken die `done`
-   zijn ([`selectors.ts`](app/features/planner/selectors.ts#L89)).
-3. **Hoogte:** uren × 30px per uur. Die hoogte gaat als CSS-variabele
-   (`--bar-h`, `--bar-y`) naar een SVG `<rect>`
-   ([`StudyBar.tsx`](app/features/study-time/StudyBar.tsx#L21)).
-4. **Animatie:** een `transition` van 0,5s op `y` en `height`
-   ([`study-time.css`](app/styles/features/study-time.css#L46)).
-
-**Bij het laden** groeien de staven vanaf 0 dankzij `@starting-style`, dat de
-beginwaarde van een nieuw element bepaalt
-([`study-time.css`](app/styles/features/study-time.css#L55)).
 
 ### 2. Opdracht indienen → papieren vliegtuigje (vakpagina)
 
 Bij het indienen vouwt de kaart zich op tot een papieren vliegtuigje dat
 wegvliegt.
 
-Dit gebeurt met de Web Animations API op een **kopie** van de kaart
-(`cloneNode`); de echte kaart is intussen verborgen
-([`paperPlane.ts`](app/lib/paperPlane.ts#L65)).
-
-1. **Krimpen:** de kaart wordt een blaadje van 64px, de inhoud vervaagt
-   ([`animate()`](app/lib/paperPlane.ts#L96)).
-2. **Vouwen:** de bovenhoeken vouwen naar binnen met `rotate3d`, `clip-path`
-   snijdt de hoeken weg ([`rotate3d`](app/lib/paperPlane.ts#L113)).
-3. **Dichtklappen:** het blaadje draait dicht en verdwijnt, het
-   SVG-vliegtuigje verschijnt ([`rotateY`](app/lib/paperPlane.ts#L143)).
-4. **Vliegen:** het vliegtuigje volgt een boog (`offset-path`),
-   `offsetDistance` gaat van 0 naar 100%
-   ([`offsetDistance`](app/lib/paperPlane.ts#L152)).
-
-- **Volgorde:** `await` wacht tot een stap klaar is (`.finished`).
-- **Meedraaien:** `offset-rotate: auto` richt de neus volgens de boog
-  ([`paper-plane.css`](app/styles/features/paper-plane.css#L51)).
-- **Stippellijn:** een SVG-masker maakt ze geleidelijk zichtbaar via
-  `stroke-dashoffset` ([`maskPath`](app/lib/paperPlane.ts#L164)).
-- **Status:** na het vouwen zet `onFolded` de opdracht op "ingediend"
-  ([`CoursePage.tsx`](app/features/courses/CoursePage.tsx#L256)).
-
 ### Extra
 
 De actieve achtergrond in de navigatie schuift naar het nieuwe item en
 verandert onderweg van vorm, de Dag / Week / Maand-schakelaar heeft een
 schuivende "thumb", en studieblokken kun je verslepen in de kalender.
-
-### Micro-interacties bij het wegklikken
-
-Wat je wegklikt, verdwijnt niet meteen maar beweegt eerst weg
-([`exitAnimation.ts`](app/lib/exitAnimation.ts),
-[`exit-motion.css`](app/styles/ui/exit-motion.css)):
-
-- **Melding onderaan** ("Nu bezig", volgende les …): zakt terug naar beneden.
-- **Roostermelding rechtsboven**: gaat terug omhoog (omgekeerde van hoe ze
-  binnenkomt).
-- **Banner boven de kalender** (bv. lessen gewijzigd): schuift omhoog weg en
-  klapt dicht, de kalender schuift vloeiend mee omhoog.
-- **Indienen-lijst op het dashboard**: een te late of ingediende opdracht
-  schuift omhoog weg, daarna klapt haar plek dicht en schuiven de opdrachten
-  eronder vloeiend op.
-
-`playExit()` zet een class op het element, wacht tot de CSS-animatie klaar is
-en haalt het element pas dan echt weg.
-
-### Beweging: één set variabelen
-
-Alle snelheden en curves staan in [`tokens.css`](app/styles/tokens.css)
-(`--duration-fast`, `--duration-exit`, `--duration-enter`, `--ease-out`,
-`--ease-in`, `--motion-shift`, `--motion-lift`) en worden overal hergebruikt:
-hovers, kalender, paginawissel, tabbladen en het wegklikken.
 
 ## De 2 nieuwe CSS features
 
@@ -145,7 +85,36 @@ verschijnen.
   [`viewTransition.ts`](app/lib/viewTransition.ts); de gedeelde regels staan
   in [`page-transition.css`](app/styles/layout/page-transition.css).
 
+### Duur en easing
+
+| Overgang | Oud (verdwijnt) | Nieuw (verschijnt) | Waar |
+| --- | --- | --- | --- |
+| Dag / Week / Maand en Vandaag | 0,2s `ease-out` | 0,4s `--ease-out`, start na 0,05s | [`calendar-transition.css` r. 26-32](app/styles/features/calendar-transition.css#L26-L32) |
+| Vorige / volgende | 0,22s `ease-in` | 0,4s `--ease-out`, start na 0,06s | [`calendar-transition.css` r. 36-54](app/styles/features/calendar-transition.css#L36-L54) |
+| Tussen pagina's | 0,16s `ease-out` | 0,32s `--ease-out`, start na 0,04s | [`page-transition.css` r. 26-32](app/styles/layout/page-transition.css#L26-L32) |
+| Tabbladen op de vakpagina | 0,22s `ease-in` | 0,4s `--ease-out`, start na 0,06s | [`page-transition.css` r. 116-122](app/styles/layout/page-transition.css#L116-L122) |
+
+De variabelen staan in [`tokens.css` r. 214-218](app/styles/tokens.css#L214-L218):
+`--duration-exit` (0,22s), `--duration-enter` (0,4s), `--ease-in` (`ease-in`)
+en `--ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`: start snel en remt zacht
+af). De andere tijden (0,2s, 0,16s, 0,32s en de vertragingen) en de gewone
+`ease-out` staan rechtstreeks in de CSS-regel zelf.
+
 Bij `prefers-reduced-motion: reduce` worden alle overgangen overgeslagen.
+
+
+## Lettertype en alternatief
+
+Het lettertype is **Sama Latin**, ingeladen via Adobe Fonts
+([`root.tsx` r. 16-18](app/root.tsx#L16-L18)). Lukt dat niet, dan neemt de
+browser het volgende lettertype uit de lijst `--family-sama`
+([`tokens.css` r. 65-66](app/styles/tokens.css#L65-L66)):
+
+1. `"sama-latin"`: de versie van Adobe Fonts.
+2. `"Sama Latin"`: als het lettertype op de computer zelf staat.
+3. `ui-sans-serif`, `system-ui`: het standaardlettertype van het toestel
+   (Windows: Segoe UI, Mac en iPhone: San Francisco, Android: meestal Roboto).
+4. `sans-serif`: het schreefloze lettertype van de browser, als laatste redmiddel.
 
 ## Scrollen
 
